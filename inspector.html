@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototexa — Component Inspector</title><meta name="description" content="پیش‌نمایش دیزاین‌سیستم و اجزای پایلوت پروتوتکسا"><meta property="og:type" content="website"><meta property="og:title" content="دیزاین‌سیستم پروتوتکسا"><meta property="og:description" content="پیش‌نمایش توسعهٔ پروتوتکسا"><meta name="twitter:card" content="summary">
+<style>
+:root{color-scheme:dark;--background:#10141b;--panel:#191f28;--edge:#343e4d;--text:#e0e8f1;--muted:#96a6ba;--accent:#74b4ff;--root:#354b67;--part:#224940;--deep:#473e30;--inner:#373951;--mono:Consolas,'Cascadia Code',monospace}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:14px/1.5 'Segoe UI',Tahoma,sans-serif;min-height:100vh}button,input,select{font:inherit;color:inherit}button,select,input{border:1px solid var(--edge);background:var(--panel);border-radius:7px;padding:7px 10px}button{cursor:pointer}button:hover{border-color:#8caed2}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}a{color:var(--accent);text-decoration:none}h1,h2,h3,p{margin:0}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:17px 22px;background:#151b24;border-bottom:1px solid var(--edge)}.identity{display:flex;align-items:center;gap:12px}.logo{width:38px;height:38px;border-radius:10px;background:#1a6cd5;display:grid;place-items:center;font-weight:800;font-size:21px}.identity h1{font-size:19px;line-height:1.2}.identity small,.muted{color:var(--muted)}.tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.back{padding:8px 12px;border:1px solid var(--edge);border-radius:7px}.app{height:calc(100vh - 75px);min-height:570px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}.tabs{display:flex;gap:8px;align-items:center;padding:10px 20px 0;background:#141922;border-bottom:1px solid var(--edge)}.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;padding:11px 16px;color:var(--muted)}.tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}.filterbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#151b24;padding:12px 20px;border-bottom:1px solid var(--edge)}.filterbar label{display:flex;align-items:center;gap:6px;color:var(--muted)}.filterbar input{width:min(240px,100%)}.filterbar select{max-width:200px}.filterbar .spacer{flex:1}.layout{display:grid;grid-template-columns:minmax(0,1fr) 305px;min-height:0;position:relative}.layout.no-detail{grid-template-columns:minmax(0,1fr)}.layout.no-detail .details{display:none}.workspace{position:relative;min-width:0;min-height:0;overflow:hidden}.viewport{height:100%;overflow:auto;position:relative;background-color:#10141b;background-image:radial-gradient(#56677b44 .8px,transparent .8px);background-size:20px 20px;scrollbar-color:#526171 #161b22;overscroll-behavior:contain;scroll-padding:20px}.canvas{display:flex;align-items:flex-start;gap:22px;min-width:max-content;min-height:100%;padding:22px 30px 90px;transform-origin:top left}.column{width:264px;flex:none;position:relative}.tree-list,.tree-list ul{padding:0;margin:0;list-style:none}.tree-list ul{position:relative;padding-left:20px;border-left:1px solid #64738766;margin-left:12px}.tree-list li{position:relative;padding-top:9px}.tree-list li::before{content:'';position:absolute;top:29px;left:-20px;width:18px;border-top:1px solid #64738799}.tree-list>li{padding:0}.tree-list>li::before{display:none}.tree-list>li>ul{margin-left:10px}.node{border:1px solid #557a9c88;background:linear-gradient(120deg,#25364b,#233347);color:#e1ebfa;position:relative;display:flex;align-items:flex-start;gap:6px;width:100%;text-align:left;padding:9px 10px;border-radius:9px;box-shadow:0 3px 9px #0003;min-height:52px;transition:border-color .15s,box-shadow .15s}.node[data-depth="2"]{background:linear-gradient(120deg,#1e3834,#274b43);border-color:#49766b}.node[data-depth="3"]{background:linear-gradient(120deg,#3c3327,#4b4132);border-color:#88724f}.node[data-depth="4"],.node[data-depth="5"],.node[data-depth="6"]{background:linear-gradient(120deg,#2d2b43,#423e58);border-color:#6e698a}.node.selected{outline:2px solid #8ec6ff;outline-offset:2px;box-shadow:0 0 0 5px #74b4ff26}.node.matched{border-color:#76cfa8}.node.root{padding:12px;min-height:62px}.node .name{font:600 12px/1.4 var(--mono);overflow-wrap:anywhere;color:inherit}.node .sub{font:11px/1.4 var(--mono);color:#b1c1cf;overflow-wrap:anywhere}.node .number{margin-left:auto;flex:none;font:10px var(--mono);color:#c0cede;white-space:nowrap}.node .copy-count{font:10px var(--mono);color:#9fd0ff;margin-top:4px}.node-body{flex:1;min-width:0}.node-select{cursor:pointer;flex:1;min-width:0;background:transparent;border:0;padding:0;text-align:left;display:flex;gap:8px}.collapse{padding:0;width:18px;height:19px;min-width:18px;line-height:16px;border:1px solid #a5b4c655;background:#10141b55;color:#dce6f0;border-radius:4px;position:relative;font-size:11px}.collapse:disabled{opacity:.2;cursor:default}.zoom-dock{position:absolute;bottom:18px;left:20px;background:#1b2330;border:1px solid #455269;border-radius:9px;display:flex;align-items:center;padding:4px;gap:4px;box-shadow:0 4px 16px #0005;z-index:5}.zoom-dock button{background:transparent;border:0;padding:7px 11px}.zoom-dock span{font:12px var(--mono);min-width:42px;text-align:center}.details{background:#181f29;border-left:1px solid var(--edge);overflow:auto;padding:17px;display:grid;align-content:start;gap:15px}.divider{border-top:1px solid var(--edge);padding-top:14px}.details h2{font-size:14px;font-weight:600}.eyebrow{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.detail-title{font:600 17px/1.4 var(--mono);overflow-wrap:anywhere;margin-top:5px}.detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}.datum{background:#202937;padding:8px;border-radius:7px;min-width:0}.datum small{display:block;color:var(--muted);font-size:11px}.datum strong{font:12px var(--mono);overflow-wrap:anywhere}.prop-table{display:grid;gap:6px}.prop{display:flex;justify-content:space-between;align-items:start;border-bottom:1px solid #343e4d77;padding:5px 0;gap:8px;font:11px var(--mono)}.prop span{color:#aec2d6;overflow-wrap:anywhere}.prop b{font-weight:400;text-align:right;overflow-wrap:anywhere;max-width:65%;color:#e7edf6}.code{white-space:pre-wrap;overflow-wrap:anywhere;background:#10151d;color:#aedcfa;border:1px solid var(--edge);border-radius:7px;padding:10px;font:11px/1.5 var(--mono);max-height:210px;overflow:auto}.pill{font-size:11px;border:1px solid #57667b;padding:4px 8px;border-radius:999px;background:#263344;color:#becee0;display:inline-flex;align-items:center}.listing{height:100%;overflow:auto;padding:22px;background:#111720}.listing h2{font-size:17px;margin-bottom:10px}.listing p{color:var(--muted);margin-bottom:14px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.card{border:1px solid var(--edge);border-radius:11px;background:#1b2532;padding:14px;display:grid;gap:10px;text-align:left}.card:hover{border-color:var(--accent)}.card strong{font:600 14px var(--mono);overflow-wrap:anywhere}.card small{color:var(--muted)}.card .title-row{display:flex;justify-content:space-between;gap:8px;align-items:center}.part-table{width:100%;border-collapse:collapse;background:#1a222e}.part-table th,.part-table td{padding:10px 12px;border-bottom:1px solid var(--edge);text-align:left}.part-table td:first-child{font:12px var(--mono)}.part-table th{font-size:12px;color:var(--muted);position:sticky;top:0;background:#202b39}.part-table button{background:transparent;text-align:left;max-width:220px;overflow-wrap:anywhere}.no-results{padding:28px;color:var(--muted);font-size:16px}.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 16px;background:#1b2330;border-top:1px solid var(--edge);font:11px var(--mono);color:#aebdce;flex-wrap:wrap}.footer span:nth-child(2){font-family:'Segoe UI',Tahoma,sans-serif;direction:rtl}.hidden,[hidden]{display:none!important}.legend{display:flex;flex-wrap:wrap;gap:8px}.legend .dot{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:4px;background:#557a9c}.legend .part-dot{background:#49766b}.legend .deep-dot{background:#88724f}.hint{margin-top:3px;font-size:12px;color:var(--muted)}@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 250px}.details{padding:12px}.filterbar{padding:9px 12px}.filterbar .spacer{display:none}}@media(max-width:620px){.app{height:auto;min-height:100vh;grid-template-rows:auto auto minmax(600px,1fr) auto}.layout{display:flex;flex-direction:column;overflow:hidden}.workspace{height:65vh;min-height:400px;flex:none}.details{border-top:1px solid var(--edge);border-left:0;max-height:420px}.tabs{padding-inline:7px}.tabs button{padding:10px}.canvas{gap:16px;padding:15px 18px 65px}.column{width:235px}.filterbar input{width:180px}header{padding:12px}.tools{font-size:12px}.identity h1{font-size:16px}.footer{font-size:10px}.part-table{font-size:12px}.part-table th,.part-table td{padding:6px}}
+</style><style>/* Component previews live on a themed canvas within the dark inspector shell. */
+.node-details,.preview-panel{display:grid;align-content:start;gap:15px;min-width:0}
+#component-view.live-view{padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;overflow:hidden}
+.component-rail{display:flex;gap:4px;overflow-x:auto;background:#202733;border-bottom:1px solid var(--edge);padding:8px 12px;scrollbar-color:#526171 #161b22}
+.component-rail button{white-space:nowrap;flex:none;border:1px solid transparent;background:transparent;font:12px var(--mono);padding:8px 12px;color:#aab8ca}
+.component-rail button[aria-selected=true]{background:#344255;color:#eff5ff;border-color:#51637b;box-shadow:inset 0 -2px #74b4ff}
+.preview-canvas{--p-bg:#f8fafc;--p-surface:#fff;--p-ink:#253349;--p-muted:#67768a;--p-line:#dce3ed;--p-accent:#1a6cd5;--p-soft:#eaf2ff;--p-error:#b42318;--p-height:40px;--p-pad:12px;background:var(--p-bg);color:var(--p-ink);color-scheme:light;min-height:0;overflow:auto;position:relative;display:grid;grid-template-rows:auto minmax(210px,1fr) auto;padding:16px 24px;font:14px/1.65 IRANYekan,Vazirmatn,Tahoma,sans-serif}
+.preview-canvas[data-theme=dark]{--p-bg:#141a22;--p-surface:#252d39;--p-ink:#e7edf6;--p-muted:#acb9c9;--p-line:#49576b;--p-accent:#78b3ff;--p-soft:#294263;--p-error:#ffaaa2;color-scheme:dark}
+.preview-canvas[data-density=compact]{--p-height:32px;--p-pad:8px}.preview-canvas[data-density=comfortable]{--p-height:48px;--p-pad:16px}
+.preview-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font:11px var(--mono);color:var(--p-muted);direction:ltr}
+.preview-caption a,.preview-caption button{color:var(--p-accent)}.preview-center{display:grid;place-items:center;min-height:0;padding:24px 0}.isolated-preview{width:min(100%,520px);margin:auto}.isolated-preview > button{display:block;margin:auto}.isolated-preview>.demo-field{margin:auto}.preview-canvas .preview-result{font-size:12px;color:var(--p-muted);min-height:24px;text-align:start}
+.preview-canvas button,.preview-canvas input,.preview-canvas select,.preview-canvas textarea{color:var(--p-ink);font:inherit;background:var(--p-surface);border:1px solid var(--p-line);border-radius:8px;min-height:var(--p-height);padding:0 var(--p-pad)}
+.preview-canvas button:focus-visible,.preview-canvas input:focus-visible,.preview-canvas select:focus-visible{outline:2px solid var(--p-accent);outline-offset:3px}.preview-canvas button:disabled,.preview-canvas input:disabled,.preview-canvas select:disabled{opacity:.5;cursor:not-allowed}.preview-canvas button:hover:not(:disabled){border-color:var(--p-accent)}.preview-canvas .solid{background:#1a6cd5;color:#fff;border-color:#1a6cd5}.preview-canvas .primary{background:#1e1e1e;border-color:#1e1e1e;color:white}.preview-canvas .outline,.preview-canvas .text-button{color:var(--p-accent);border-color:var(--p-accent)}.preview-canvas .text-button{border-color:transparent;background:transparent}.preview-canvas .danger,.preview-canvas .invalid{border-color:var(--p-error);color:var(--p-error)}.preview-canvas .demo-field{display:grid;gap:6px;max-width:100%;width:min(100%,360px)}.preview-canvas .demo-field input,.preview-canvas .demo-field select{width:100%;min-width:0}.preview-canvas .helper{color:var(--p-muted);font-size:12px}.preview-canvas .helper.error{color:var(--p-error)}.preview-canvas .input-shell{display:flex;align-items:center;gap:7px;background:var(--p-surface);border:1px solid var(--p-line);border-radius:8px;padding-inline:9px}.preview-canvas .input-shell.invalid{border-color:var(--p-error)}.preview-canvas .input-shell input{border:0;background:transparent;outline-offset:1px;padding:0 3px;color:var(--p-ink)}.preview-canvas .input-extension{display:flex;align-items:center;justify-content:center;min-width:20px;color:var(--p-muted);font-family:var(--mono)}.preview-canvas .input-extension.error{color:var(--p-error)}.preview-canvas .row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.preview-canvas .sample-card{border:1px solid var(--p-line);border-radius:12px;background:var(--p-surface);padding:16px;min-width:145px}.preview-canvas .sample-card strong{display:block;font-size:26px;margin-top:5px}.preview-canvas .badge{display:inline-block;font-size:12px;padding:4px 10px;border-radius:6px;background:var(--p-soft);color:var(--p-accent)}.preview-canvas .badge.draft{background:var(--p-surface);color:var(--p-muted);border:1px solid var(--p-line)}.preview-canvas .badge.approved{color:#146344;background:#e4f4ec}.preview-canvas .badge.returned{color:#874400;background:#fff0db}.preview-canvas .sample-nav{background:#1e1e1e;border-radius:8px;display:flex;gap:4px;flex-wrap:wrap;padding:6px}.preview-canvas .sample-nav button{background:transparent;color:#fff;border-color:transparent}.preview-canvas .sample-nav button[aria-pressed=true]{color:#124d9b;background:#e8f1ff}.preview-canvas .table-wrap{overflow:auto;background:var(--p-surface);border:1px solid var(--p-line);border-radius:8px}.preview-canvas table{border-collapse:collapse;width:100%;text-align:start;font:inherit}.preview-canvas th,.preview-canvas td{border-block-end:1px solid var(--p-line);padding:11px;white-space:nowrap;text-align:start}.preview-canvas th{background:var(--p-bg);color:var(--p-muted)}.preview-canvas .empty{color:var(--p-muted);padding:25px;text-align:center}.preview-canvas .toast{background:var(--p-surface);border:1px solid var(--p-line);border-radius:8px;padding:12px;box-shadow:0 6px 25px #0001}.preview-canvas .sim-hover{box-shadow:inset 0 0 0 2px #82baff}.preview-canvas .sim-active{filter:brightness(.84)}.preview-canvas .sim-focus{outline:3px solid var(--p-accent);outline-offset:2px}.preview-canvas .spinner{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:preview-spin .7s linear infinite}@keyframes preview-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.preview-canvas .spinner{animation:none}}
+.foundation-grid{display:grid;gap:8px}.foundation-grid label{display:grid;gap:5px;color:var(--muted);font-size:12px}.segmented{display:flex;gap:3px;border:1px solid var(--edge);border-radius:7px;background:#141b25;padding:3px}.segmented button{flex:1;background:transparent;border:0;border-radius:4px;padding:6px;font-size:12px;color:var(--muted)}.segmented button[aria-pressed=true]{background:#39485d;color:white}.component-property-group{display:grid;gap:10px}.component-prop{display:grid;grid-template-columns: minmax(75px,1fr) minmax(96px,1.3fr);gap:8px;align-items:center;font:12px var(--mono);color:#bfcedf}.component-prop input,.component-prop select{width:100%;min-width:0;font:12px var(--mono);padding:6px 7px}.component-prop input[type=checkbox]{appearance:none;width:36px;height:20px;background:#3c4857;position:relative;border:1px solid #536376;border-radius:999px;cursor:pointer;justify-self:end;padding:0}.component-prop input[type=checkbox]::after{content:'';position:absolute;inset:2px auto 2px 2px;width:14px;border-radius:50%;background:#c9d4e5;transition:transform .15s}.component-prop input[type=checkbox]:checked{background:#276cbb;border-color:#74b4ff}.component-prop input[type=checkbox]:checked::after{transform:translateX(15px);background:#fff}
+.component-prop details{grid-column:1/-1}.live-label{display:flex;align-items:center;justify-content:space-between;gap:8px}.live-label .pill{white-space:nowrap}.preview-panel .divider{display:grid;gap:10px}.preview-panel details{border:1px solid var(--edge);background:#161d27;padding:8px;border-radius:7px}.preview-panel summary{cursor:pointer;font:12px var(--mono);color:#c3d1e4}.preview-panel code{font:11px var(--mono);color:#a7d8f8;overflow-wrap:anywhere}.preview-dialog{background:#fff;color:#253349;border:1px solid #d5dfeb;border-radius:12px;padding:20px;width:min(90vw,360px)}.preview-dialog::backdrop{background:#0007}.preview-dialog form{display:grid;gap:12px}.preview-dialog .row{display:flex;gap:8px;justify-content:flex-end}.preview-dialog button{background:#f3f5f8;color:#253349;border-color:#cdd7e3}.preview-dialog .solid{background:#1a6cd5;color:white}.preview-dialog input{color:#253349;background:white;border-color:#cdd7e3}
+@media(max-width:620px){.preview-canvas{padding:12px}.preview-center{padding:16px 0}.preview-panel .component-prop{grid-template-columns:1fr 1.4fr}.component-rail{padding:6px}.component-rail button{padding:7px}}
+
+.preview-canvas{--p-success:#146344}
+.preview-canvas[data-theme=dark]{--p-success:#91e1b4}
+.preview-canvas .input-field[data-input-state=success]{--input-feedback:var(--p-success)}
+.preview-canvas .input-field[data-input-state=error]{--input-feedback:var(--p-error)}
+.preview-canvas .input-field[data-input-state=disabled]{--input-feedback:var(--p-muted)}
+.preview-canvas .input-field [data-input-frame]{min-width:0}
+.preview-canvas .input-field[data-input-state] [data-input-frame]{border-color:var(--input-feedback,var(--p-line))}
+.preview-canvas .input-field[data-input-state] :is(.helper,[data-part=trailingExtension]){color:var(--input-feedback,var(--p-muted))}
+.preview-canvas .input-field[data-input-state=disabled] [data-input-frame]{background:var(--p-bg);border-color:var(--p-line)}
+
+.kit-toggle{display:flex;align-items:center;gap:8px}.kit-toggle input{width:18px!important;min-height:18px!important;accent-color:#1a6cd5}.kit-sample fieldset{border:1px solid #9aa8b9;border-radius:8px}.kit-sample textarea{width:100%;padding:8px}.kit-sample output{display:block;margin-block:6px}.kit-sample strong{font-size:inherit}.kit-balance{display:grid;gap:6px}.kit-balance>div{display:flex;justify-content:space-between;gap:12px}.kit-status .invalid{color:inherit}
+.account-picker{--picker-ink:var(--p-ink);--picker-surface:var(--p-surface);--picker-line:var(--p-line);--picker-muted:var(--p-muted);--picker-bg:var(--p-bg);--picker-soft:var(--p-soft);--picker-accent:var(--p-accent)}
+
+.account-picker{color:var(--picker-ink);width:100%;min-width:0}
+.picker-field{display:grid;gap:4px;width:min(100%,250px);margin-inline:auto}
+.picker-field .picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:42px;padding:8px;border:1px solid #7b8492;border-radius:8px;text-align:start;background:var(--picker-surface);color:var(--picker-muted)}
+.picker-field .picker-trigger:disabled{background:var(--picker-bg);border-color:var(--picker-line)}
+.picker-panel{color:var(--picker-ink);background:var(--picker-surface);border:1px solid var(--picker-line);border-radius:16px;text-align:start;overflow:auto}
+dialog.picker-panel{width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:20px;margin:auto}
+dialog.picker-panel::backdrop{background:#121c2c99}
+.picker-specimen{padding:12px;width:100%}
+.picker-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;background:transparent;color:inherit;padding:0;border:0}
+.picker-heading h3{margin:0;font-size:18px}
+.picker-heading .picker-close{min-width:36px;min-height:36px;padding:0;color:inherit}
+.picker-panel p{margin:4px 0 12px;color:var(--picker-muted)}
+.picker-search{display:grid;gap:4px;margin-bottom:12px;min-width:0}
+.picker-search input{min-width:0;width:100%}
+.picker-list{border:0;padding:0;margin:0;min-width:0;max-height:190px;overflow:auto}
+.picker-list legend{font-size:12px;color:var(--picker-muted);padding:0 0 4px}
+.picker-option{display:grid;grid-template-columns:16px 1fr auto;align-items:center;gap:8px;border:1px solid var(--picker-line);border-radius:8px;padding:8px;margin-block:4px;cursor:pointer}
+.picker-option:has(input:checked){border-color:var(--picker-accent);background:var(--picker-soft)}
+.picker-option input[type=radio]{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--picker-accent)}
+.picker-option bdi{font-size:12px;color:var(--picker-muted)}
+.picker-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
+.picker-announcement{display:block;color:var(--picker-muted);font-size:12px;text-align:center;margin-top:4px}
+.account-picker [hidden]{display:none!important}
+
+
+.ptx-icon{display:inline-block;flex:none;vertical-align:middle}
+.ptx-icon-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr));gap:8px;width:100%;margin:0}
+.ptx-icon-grid li{display:grid;justify-items:center;gap:4px;padding:8px 4px;background:var(--bg,var(--p-bg,#f3f5f8));border-radius:8px;text-align:center;overflow-wrap:anywhere;font-size:11px}
+.dark .ptx-icon,.preview-canvas[data-theme=dark] .ptx-icon{filter:brightness(0) invert(1)}
+dialog.picker-panel{width:min(544px,calc(100% - 32px));padding:24px}
+.picker-sr{position:absolute;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0!important}
+.picker-panel .picker-search{position:relative;display:block}
+.picker-search input{padding-inline-end:40px!important}
+.picker-search .ptx-icon{position:absolute;inset-inline-end:10px;inset-block-start:50%;transform:translateY(-50%);pointer-events:none}
+.picker-panel .picker-option{grid-template-columns:minmax(0,1fr) 64px 24px;border-color:transparent;margin:2px 0;padding:10px 8px;min-height:44px}
+.picker-panel .picker-option:focus-within{outline:2px solid var(--picker-accent);outline-offset:-2px}
+.picker-panel .picker-option:has(input:checked){background:var(--picker-soft)}
+.picker-check{visibility:hidden}.picker-option:has(input:checked) .picker-check{visibility:visible}
+.picker-panel .picker-close{display:grid;place-items:center;flex:none;background:var(--picker-bg);border-color:transparent}
+.picker-panel .picker-actions button{min-width:min(128px,100%)}
+.picker-panel .picker-actions button.solid:not(:disabled){background:#121212;color:#fff;border-color:#121212}
+.picker-panel .picker-actions button.solid:disabled{background:var(--picker-bg);color:var(--picker-muted);border-color:var(--picker-line);opacity:1}
+.picker-panel .picker-load,.picker-panel .picker-empty{text-align:center;border-radius:8px;background:var(--picker-bg);padding:16px;margin:0}
+.picker-panel .picker-load .ptx-icon{display:block;margin:0 auto 4px}
+.picker-panel .picker-load-error{background:#fceced;color:#a32838}
+.picker-panel .picker-load-error p{color:inherit}
+.dark .picker-panel .picker-load-error,.preview-canvas[data-theme=dark] .picker-panel .picker-load-error{background:#451e28;color:#ffc4ca}</style>
+<style>:root {
+  --ptx-line-compact: 20px;
+  --ptx-line-standard: 24px;
+}
+
+/* Size each icon box to the text line it accompanies. */
+.ptx-icon[data-line-icon], .spinner[data-line-icon] {
+  inline-size: 1lh;
+  block-size: 1lh;
+  flex: none;
+  vertical-align: middle;
+}
+
+.ptx-icon[data-line-icon] {
+  display: inline-block;
+  background-color: currentColor;
+  mask: var(--ptx-icon-art) center / contain no-repeat;
+}
+.dark .ptx-icon[data-line-icon], .preview-canvas[data-theme="dark"] .ptx-icon[data-line-icon] {
+  filter: none;
+}
+
+:is(.studio-sample, .input-shell, .search-with-icon, .picker-option, .picker-load) {
+  line-height: var(--ptx-line-standard);
+}
+body :is(.sample-button, .picker-trigger, .picker-close, [data-action="dismiss"], [data-kit-dismiss]),
+body .preview-canvas :is(.sample-button, .picker-trigger, .picker-close, [data-action="dismiss"], [data-kit-dismiss]) {
+  line-height: var(--control-line, var(--ptx-line-standard));
+}
+body .sample-button, body .preview-canvas .sample-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.sample-button [data-part="icon"], .ptx-spin { display: inline-flex; }
+.ptx-spin { animation: ptx-icon-spin 0.7s linear infinite; }
+@keyframes ptx-icon-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ptx-spin { animation: none; } }
+
+.search-with-icon {
+  display: block;
+  position: relative;
+  min-inline-size: 0;
+}
+.search-with-icon > .ptx-icon {
+  position: absolute;
+  inset-inline-start: 10px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+body :is(.input-shell, .search-with-icon, .picker-search) > input,
+body .preview-canvas :is(.input-shell, .search-with-icon, .picker-search) > input {
+  line-height: inherit;
+}
+body .search-with-icon > input,
+body .preview-canvas .search-with-icon > input,
+#family-grid .studio-field .search-with-icon > input {
+  inline-size: 100%;
+  padding-inline-start: calc(1lh + 18px);
+}
+#family-grid .studio-field .field-end-icon > input {
+  padding-inline-start: 12px;
+  padding-inline-end: calc(1lh + 18px);
+}
+.field-end-icon > .ptx-icon {
+  inset-inline-start: auto;
+  inset-inline-end: 10px;
+}
+.picker-panel .picker-search {
+  line-height: var(--ptx-line-standard);
+}
+.picker-panel .picker-search > input {
+  padding-inline-end: calc(1lh + 18px) !important;
+}
+.picker-panel .picker-option {
+  grid-template-columns: minmax(0, 1fr) 64px 1lh;
+}
+
+body select:not([multiple]):not([size]),
+body .preview-canvas select:not([multiple]):not([size]),
+#family-grid .studio-field select:not([multiple]):not([size]) {
+  appearance: none;
+  line-height: var(--ptx-line-standard);
+  padding-inline-end: calc(1lh + 16px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23768091' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 6px center;
+  background-repeat: no-repeat;
+  background-size: 1lh 1lh;
+}
+body select:not([multiple]):not([size]):dir(rtl),
+body .preview-canvas select:not([multiple]):not([size]):dir(rtl),
+#family-grid .studio-field select:not([multiple]):not([size]):dir(rtl) {
+  background-position: left 6px center;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  box-sizing: border-box;
+  inline-size: 1lh;
+  block-size: 1lh;
+  padding: 0;
+}
+@media (forced-colors: active) {
+  body select:not([multiple]):not([size]),
+  body .preview-canvas select:not([multiple]):not([size]),
+  #family-grid .studio-field select:not([multiple]):not([size]) {
+    appearance: auto;
+    background-image: none;
+  }
+}
+
+#catalog .catalog-icons {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 10px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+#catalog .catalog-icons:hover { background: var(--soft); }
+#catalog .catalog-icons:focus-visible { outline: 2px solid #286adb; outline-offset: 2px; }
+
+.picker-panel .picker-heading .picker-close {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+
+:is(.sample-card, .kit-status, .kit-balance, .toast, .kit-sample td):has([data-line-icon]) {
+  line-height: var(--ptx-line-standard);
+}</style></head>
+<body>
+<header><div class="identity"><span class="logo" aria-hidden="true">P</span><div><h1>Component Inspector</h1><small>Prototexa Design System / Dev</small></div></div><div class="tools"><a class="back" href="figma-library.html">Figma Library ↗</a><a class="back" href="design-system.html">← Playground</a><button id="toggle-details" aria-pressed="false">Hide inspector</button><button id="full" aria-label="Toggle full screen">⛶ Fullscreen</button></div></header>
+<div class="app"><nav class="tabs" role="tablist" aria-label="Inspector views"><button role="tab" aria-selected="false" data-tab="components">Components</button><button role="tab" aria-selected="false" data-tab="parts">Internal parts</button><button role="tab" aria-selected="true" data-tab="diagram">Diagram</button></nav>
+<div class="filterbar"><label>Family <select id="family"><option value="all">All components</option></select></label><label>State <select id="view-state"><option value="Default">Default</option></select></label><label><input id="filter" type="search" placeholder="Find component or part" aria-label="Find component or part"></label><span class="spacer"></span><div class="legend" aria-label="Node colors"><small><span class="dot"></span>Root</small><small><span class="dot part-dot"></span>Part</small><small><span class="dot deep-dot"></span>Nested</small></div><button id="collapse-all">Collapse all</button><button id="expand-all">Expand all</button></div>
+<div class="layout" id="layout"><div class="workspace"><div id="diagram-view" class="viewport"><div class="canvas" id="canvas"></div></div><div id="component-view" class="listing" hidden></div><div id="part-view" class="listing" hidden></div><div class="zoom-dock" id="zoom-dock"><button id="zoom-out" aria-label="Zoom out">−</button><span id="zoom-value">100%</span><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-fit" aria-label="Fit diagram to width">Fit</button><button id="zoom-reset" aria-label="Reset zoom">↺</button></div></div>
+<aside class="details" id="details" aria-label="Selected node inspector"><div><p class="eyebrow">Selection</p><h2 class="detail-title" id="detail-name">Select a node</h2><p class="hint" id="detail-description" dir="rtl">برای مشاهدهٔ جزئیات یک گره را انتخاب کنید.</p></div><div class="detail-meta" id="detail-meta"></div><div class="divider"><h2>Implementation properties</h2><div class="prop-table" id="properties"></div></div><div class="divider"><h2>HTML fragment</h2><pre class="code" id="fragment">—</pre></div><div class="divider"><h2>Path</h2><p class="hint" id="path" style="font-family:var(--mono);overflow-wrap:anywhere">—</p></div><div class="divider"><p class="hint" dir="rtl">ساختار این نمودار از HTML اجرایی نمونه‌های موجود استخراج شده است. وضعیت انتشار لایه‌های واقعی Figma در داده‌های موجود ثبت نشده است.</p><a class="pill" id="open-playground" href="design-system.html">Open component in playground ↗</a></div></aside></div>
+<footer class="footer"><span id="summary"></span><span>پیش‌نمایش محلی · ساختار HTML قابل بررسی</span><span id="active-path">—</span></footer></div>
+<dialog id="live-dialog" class="preview-dialog"><form method="dialog"><h2>سند جدید</h2><label>شرح سند <input placeholder="مانند هزینه حمل"></label><div class="row"><button value="cancel">انصراف</button><button class="solid" value="saved">ذخیره نمونه</button></div></form></dialog><script src="components.js"></script><script>const previewPropsById=new Map();
+const foundation={theme:'light',direction:'rtl',density:'default'};
+let liveComponentId='input';
+const getLiveProps=component=>{
+  if(!previewPropsById.has(component.id))previewPropsById.set(component.id,{...component.defaults});
+  return previewPropsById.get(component.id);
+};
+function currentLiveComponent(){return catalog.find(component=>component.id===liveComponentId);}
+function activeState(component){return component.states.includes(stateSelect.value)?stateSelect.value:'Default';}
+function mountInspectorPanels(){
+  const aside=$('#details');
+  const nodePanel=document.createElement('div');nodePanel.id='node-details';nodePanel.className='node-details';
+  while(aside.firstChild)nodePanel.append(aside.firstChild);
+  const previewPanel=document.createElement('div');previewPanel.id='component-controls-panel';previewPanel.className='preview-panel';previewPanel.hidden=true;
+  aside.append(nodePanel,previewPanel);
+  previewPanel.addEventListener('input',event=>{
+    const target=event.target;
+    const component=currentLiveComponent();if(!component)return;
+    if(target.id==='component-state'){stateSelect.value=target.value;refreshLivePreview();return;}
+    if(!target.dataset.liveProp)return;
+    const props=getLiveProps(component);
+    props[target.dataset.liveProp]=target.type==='checkbox'?target.checked:target.value;
+    refreshLivePreview();
+  });
+  previewPanel.addEventListener('click',event=>{
+    const button=event.target.closest('button');if(!button)return;
+    if(button.dataset.foundation){foundation[button.dataset.foundation]=button.dataset.value;applyFoundation();updateFoundationButtons();return;}
+    if(button.id==='reset-preview'){const component=currentLiveComponent();if(!component)return;previewPropsById.delete(component.id);stateSelect.value='Default';renderLiveControls(component);refreshLivePreview();}
+  });
+  $('#component-view').addEventListener('click',event=>{
+    const selector=event.target.closest('[data-live-component]');if(selector){liveComponentId=selector.dataset.liveComponent;selected=liveComponentId;stateSelect.value='Default';renderLiveComponents();return;}
+    if(event.target.closest('#inspect-live-structure')){rebuildLiveTrees();revealNode(liveComponentId);return;}
+    const button=event.target.closest('[data-action],[data-nav]');if(!button||!button.closest('#isolated-preview'))return;
+    if(button.dataset.nav){$('#isolated-preview').querySelectorAll('[data-nav]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));announcePreview(`انتخاب شد: ${button.textContent}`);return;}
+    switch(button.dataset.action){
+      case 'click':announcePreview('دکمه فعال شد.');break;
+      case 'dialog':$('#live-dialog').showModal();break;
+      case 'dismiss':button.closest('.toast').hidden=true;announcePreview('پیام بسته شد.');break;
+      case 'list-reset':$('#isolated-preview').querySelector('[data-action="list-search"]').value='';$('#isolated-preview').querySelector('[data-action="list-filter"]').value='all';refreshLiveList();break;
+    }
+  });
+  $('#component-view').addEventListener('input',event=>{
+    const target=event.target;
+    switch(target.dataset.action){
+      case 'search':$('#isolated-preview').querySelector('[data-part="results"]').textContent=`${records.filter(row=>row.join(' ').includes(target.value)).length} مورد`;break;
+      case 'select':announcePreview(`انتخاب شد: ${target.selectedOptions[0].textContent}`);break;
+      case 'list-search':case 'list-filter':refreshLiveList();break;
+      default:if(target.closest('#isolated-preview')&&target.matches('input'))announcePreview('مقدار ورودی نمونه تغییر کرد.');
+    }
+  });
+  $('#live-dialog').addEventListener('close',()=>announcePreview($('#live-dialog').returnValue==='saved'?'ذخیرهٔ نمونه انجام شد.':'پنجره بسته شد.'));
+}
+function applyFoundation(){
+  const element=$('#preview-canvas');if(!element)return;
+  element.dataset.theme=foundation.theme;element.dataset.density=foundation.density;
+  $('#isolated-preview').dir=foundation.direction;
+  $('#preview-result').dir=foundation.direction;
+}
+function updateFoundationButtons(){
+  $('#component-controls-panel').querySelectorAll('[data-foundation]').forEach(button=>button.setAttribute('aria-pressed',String(foundation[button.dataset.foundation]===button.dataset.value)));
+}
+function segmented(name,options){
+  return `<div class="segmented" role="group" aria-label="${escapeHtml(name)}">${options.map(([value,label])=>`<button data-foundation="${name}" data-value="${value}" aria-pressed="${foundation[name]===value}">${label}</button>`).join('')}</div>`;
+}
+function makeLiveControl(control,props){
+  const value=props[control.name];
+  const input=control.type==='checkbox'?`<input type="checkbox" data-live-prop="${control.name}" ${value?'checked':''}>`:control.options?`<select data-live-prop="${control.name}">${control.options.map(([key,label])=>`<option value="${escapeHtml(key)}" ${key===value?'selected':''}>${escapeHtml(label)}</option>`).join('')}</select>`:`<input data-live-prop="${control.name}" type="text" dir="auto" value="${escapeHtml(value??'')}">`;
+  return `<label class="component-prop"><span>${escapeHtml(control.label)}</span>${input}</label>`;
+}
+function renderLiveControls(component){
+  const props=getLiveProps(component);
+  const stateOptions=['Default',...component.states.filter(state=>state!=='Default')];
+  const panel=$('#component-controls-panel');
+  panel.innerHTML=`<div class="foundation-grid"><h2>Foundation</h2><label>Theme ${segmented('theme',[['light','Light'],['dark','Dark']])}</label><label>Direction ${segmented('direction',[['rtl','RTL'],['ltr','LTR']])}</label><label>Density ${segmented('density',[['compact','Compact'],['default','Default'],['comfortable','Comfortable']])}</label></div><div class="divider"><div class="live-label"><h2>${escapeHtml(componentPath(component))}</h2><span class="pill">Local</span></div><div class="component-property-group"><label class="component-prop"><span>State</span><select id="component-state">${stateOptions.map(state=>`<option value="${escapeHtml(state)}" ${activeState(component)===state?'selected':''}>${escapeHtml(labels[state]||state)}</option>`).join('')}</select></label>${component.controls.map(control=>makeLiveControl(control,props)).join('')}</div><button id="reset-preview">Reset component</button></div><div class="divider"><h2>Internal parts</h2><div class="component-property-group">${component.parts.map(part=>`<details><summary>${escapeHtml(part.name)}</summary><p class="hint" dir="rtl">${escapeHtml(part.detail)}</p></details>`).join('')}</div></div><div class="divider"><h2>HTML</h2><pre class="code" id="preview-html"></pre><p class="hint" dir="rtl">حالت‌ها و تنظیمات از نمونه‌های محلی استخراج و برای تست تکمیل شده‌اند.</p></div>`;
+}
+function announcePreview(message){const result=$('#preview-result');if(result)result.textContent=message;}
+function refreshLivePreview(){
+  const component=currentLiveComponent(),stage=$('#isolated-preview');if(!component||!stage)return;
+  const html=component.render(getLiveProps(component),activeState(component));
+  stage.innerHTML=html;initKitSamples(stage);
+  $('#preview-html').textContent=html;
+  $('#current-state-label').textContent=activeState(component);
+  $('#active-path').textContent=componentPath(component);
+  announcePreview('آمادهٔ تست');
+  applyFoundation();
+}
+function rebuildLiveTrees(){buildTrees();renderDiagram();}
+function renderLiveComponents(){
+  const query=filter.value.trim().toLowerCase();
+  const shown=trees.filter(tree=>subtreeMatches(tree,query));
+  const view=$('#component-view');
+  if(!shown.some(tree=>tree.component.id===liveComponentId))liveComponentId=shown[0]?.component.id||'';
+  const component=currentLiveComponent();
+  if(!component){view.innerHTML='<p class="no-results">No matching components.</p>';$('#component-controls-panel').innerHTML='';return;}
+  view.classList.add('live-view');
+  view.innerHTML=`<nav class="component-rail" role="tablist" aria-label="Components in selected family">${shown.map(tree=>`<button role="tab" data-live-component="${escapeHtml(tree.component.id)}" aria-selected="${liveComponentId===tree.component.id}">${escapeHtml(componentPath(tree.component))}</button>`).join('')}</nav><section id="preview-canvas" class="preview-canvas" aria-label="Interactive component preview"><div class="preview-caption"><span>${escapeHtml(component.name)} / <span id="current-state-label"></span></span><button id="inspect-live-structure">Inspect diagram ↗</button></div><div class="preview-center"><div id="isolated-preview" class="isolated-preview"></div></div><p id="preview-result" class="preview-result" role="status" aria-live="polite"></p></section>`;
+  renderLiveControls(component);refreshLivePreview();
+}
+function refreshLiveList(){
+  const root=$('#isolated-preview');
+  const query=root.querySelector('[data-action="list-search"]').value;
+  const status=root.querySelector('[data-action="list-filter"]').value;
+  const found=records.filter(row=>row.join(' ').includes(query)&&(status==='all'||status===row[2]));
+  root.querySelector('#record-count').textContent=`${found.length} سند`;
+  root.querySelector('#record-table').innerHTML=table(found);
+}
+</script><script>/* Inspect the actual HTML generated by the existing local component catalog. */
+const family = $('#family');
+const stateSelect = $('#view-state');
+const filter = $('#filter');
+const canvas = $('#canvas');
+const viewport = $('#diagram-view');
+const groups = [...new Set(catalog.map(item => item.group))];
+const titles = {container:'Container',label:'Label',icon:'Icon',helper:'Helper message',results:'Search results',value:'Selected value',item:'Navigation item',header:'Header',body:'Body',actions:'Actions',action:'Action',toolbar:'Toolbar',count:'Count'};
+const ignoredTags = new Set(['script','style','template']);
+let trees = [], nodes = new Map(), selected = '', collapsed = new Set(), zoom = 1, tab = 'diagram';
+family.innerHTML += groups.map(group => `<option value="${escapeHtml(group)}">${escapeHtml(group)}</option>`).join('');
+family.value = 'Data Entry';
+
+function componentPath(component){return `${component.group.toLowerCase().replaceAll(' ','-')}/${component.id}`;}
+function elementName(element){return element.dataset?.part || element.getAttribute('data-action') || element.tagName.toLowerCase();}
+function childrenOf(element){return Array.from(element.children).filter(child=>!ignoredTags.has(child.tagName.toLowerCase()));}
+function signature(element){return `${element.tagName}:${elementName(element)}[${childrenOf(element).map(signature).join(',')}]`;}
+function groupElements(elements){
+  const groups = new Map();
+  for(const element of elements){const key=signature(element);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(element);}
+  return [...groups.values()];
+}
+function makeChildren(component,elements,parentPath,depth){
+  return groupElements(elements).map((elements,index)=>{
+    const element=elements[0], partName=elementName(element), tag=element.tagName.toLowerCase();
+    const id=`${parentPath}/${index}-${partName}`;
+    const attributes=Object.fromEntries(Array.from(element.attributes).map(attr=>[attr.name,attr.value]));
+    const node={id,name:partName,tag,depth,count:elements.length,component,attributes,html:element.outerHTML,definition:component.parts.find(p=>p.name===partName),children:[]};
+    node.children=makeChildren(component,childrenOf(element),id,depth+1);
+    return node;
+  });
+}
+function buildTree(component){
+  const chosen = stateSelect.value;
+  const state = component.states.includes(chosen)?chosen:'Default';
+  const html=component.render(getLiveProps(component),state);
+  const template=document.createElement('template');
+  template.innerHTML=html;
+  const root={id:component.id,name:componentPath(component),tag:'component',depth:1,count:1,component,attributes:{},html,state,children:[]};
+  root.children=makeChildren(component,Array.from(template.content.children),root.id,2);
+  return root;
+}
+function flatten(tree){return [tree,...tree.children.flatMap(flatten)];}
+function updateStates(){
+  const previous=stateSelect.value;
+  const components=catalog.filter(component=>family.value==='all'||family.value===component.group);
+  const states=['Default',...new Set(components.flatMap(c=>c.states).filter(state=>state!=='Default'))];
+  stateSelect.innerHTML=states.map(state=>`<option value="${escapeHtml(state)}">${escapeHtml(labels[state]||state)}</option>`).join('');
+  stateSelect.value=states.includes(previous)?previous:'Default';
+}
+function buildTrees(){
+  const visible=catalog.filter(component=>family.value==='all'||component.group===family.value);
+  trees=visible.map(buildTree);
+  nodes=new Map(trees.flatMap(flatten).map(node=>[node.id,node]));
+  if(!nodes.has(selected))selected=trees[0]?.id||'';
+}
+function matches(node,q){return `${node.name} ${node.tag} ${node.component.name} ${node.component.fa} ${node.definition?.label||''}`.toLowerCase().includes(q);}
+function subtreeMatches(node,q){return !q||matches(node,q)||node.children.some(child=>subtreeMatches(child,q));}
+function visibleChildren(node, q){return node.children.filter(child=>subtreeMatches(child,q));}
+const dataAttr=value=>escapeHtml(value);
+function nodeHtml(node,q){
+  const isRoot=node.depth===1;
+  const shownChildren=visibleChildren(node,q);
+  const isCollapsed=collapsed.has(node.id)&&!q;
+  const subtitle=isRoot?node.component.fa:node.definition?.label||`<${node.tag}>`;
+  const secondary=isRoot?node.component.source:node.count>1?`${node.count} siblings · <${node.tag}>`:`<${node.tag}>`;
+  return `<li><div class="node ${isRoot?'root':''} ${selected===node.id?'selected':''} ${q&&matches(node,q)?'matched':''}" data-depth="${Math.min(node.depth,6)}" data-node-container="${dataAttr(node.id)}"><button type="button" class="collapse" data-collapse="${dataAttr(node.id)}" aria-label="${isCollapsed?'Expand':'Collapse'} ${dataAttr(node.name)}" aria-expanded="${!isCollapsed}" ${shownChildren.length?'':'disabled'}>${shownChildren.length?(isCollapsed?'+':'−'):'·'}</button><button class="node-select" data-node="${dataAttr(node.id)}" aria-label="Inspect ${dataAttr(node.name)}"><div class="node-body"><div class="name">${escapeHtml(node.name)}</div><div class="sub" title="${dataAttr(secondary)}">${escapeHtml(subtitle)}</div>${node.count>1?`<div class="copy-count">× ${node.count} sibling instances</div>`:''}</div><span class="number">L${node.depth}</span></button></div>${shownChildren.length&&!isCollapsed?`<ul>${shownChildren.map(child=>nodeHtml(child,q)).join('')}</ul>`:''}</li>`;
+}
+function renderDiagram(){
+  const query=filter.value.trim().toLowerCase();
+  const shown=trees.filter(tree=>subtreeMatches(tree,query));
+  canvas.innerHTML=shown.length?shown.map(tree=>`<div class="column"><ul class="tree-list">${nodeHtml(tree,query)}</ul></div>`).join(''):'<p class="no-results">No matching component or part.</p>';
+  canvas.style.zoom=String(zoom);
+  const partCount=shown.reduce((sum,tree)=>sum+flatten(tree).length-1,0);
+  $('#summary').textContent=`${shown.length} components · ${partCount} distinct internal nodes · ${stateSelect.value}`;
+}
+function renderComponents(){
+  renderLiveComponents();
+}
+function renderParts(){
+  const q=filter.value.trim().toLowerCase();
+  const parts=[...nodes.values()].filter(node=>node.depth>1&&(!q||matches(node,q)));
+  $('#part-view').innerHTML=`<h2>Internal elements</h2><p>Observed HTML nodes and named parts from the current component state, grouped by identical sibling structure.</p><table class="part-table"><thead><tr><th>Part</th><th>Component</th><th>Tag</th><th>Level</th><th>Count</th></tr></thead><tbody>${parts.map(node=>`<tr><td><button data-part-row="${dataAttr(node.id)}">${escapeHtml(node.name)}</button></td><td>${escapeHtml(node.component.name)}</td><td>&lt;${escapeHtml(node.tag)}&gt;</td><td>${node.depth}</td><td>${node.count}</td></tr>`).join('')}</tbody></table>${parts.length?'':'<p>No matches.</p>'}`;
+}
+function renderCurrent(){renderDiagram();if(tab==='components')renderComponents();if(tab==='parts')renderParts();}
+function badgeDatum(label,value){return `<div class="datum"><small>${escapeHtml(label)}</small><strong>${escapeHtml(value)}</strong></div>`;}
+function renderDetails(){
+  if(tab==='components')return;
+  const node=nodes.get(selected);if(!node)return;
+  $('#detail-name').textContent=node.name;
+  $('#detail-description').textContent=node.definition?.detail||node.component.description;
+  $('#detail-meta').innerHTML=badgeDatum('Level',node.depth)+badgeDatum('Occurrences',node.count)+badgeDatum('Element',node.tag)+badgeDatum('Direct parts',node.children.length);
+  const attributes=node.depth===1?{...getLiveProps(node.component),state:node.state,reference:node.component.source}:node.attributes;
+  $('#properties').innerHTML=Object.entries(attributes).map(([k,v])=>`<div class="prop"><span>${escapeHtml(k)}</span><b>${escapeHtml(v===''?'(empty)':String(v))}</b></div>`).join('')||'<p class="hint">No attributes</p>';
+  $('#fragment').textContent=node.html;
+  $('#path').textContent=node.id;
+  $('#active-path').textContent=node.id;
+  $('#open-playground').href=`design-system.html?component=${encodeURIComponent(node.component.id)}`;
+}
+function selectNode(id){
+  if(!nodes.has(id))return;
+  selected=id;
+  canvas.querySelectorAll('[data-node-container]').forEach(element=>element.classList.toggle('selected',element.dataset.nodeContainer===id));
+  renderDetails();
+}
+function switchTab(next){
+  tab=next;
+  document.querySelectorAll('[data-tab]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.tab===next)));
+  viewport.hidden=next!=='diagram';$('#component-view').hidden=next!=='components';$('#part-view').hidden=next!=='parts';$('#zoom-dock').hidden=next!=='diagram';
+  $('#node-details').hidden=next==='components';$('#component-controls-panel').hidden=next!=='components';
+  $('#collapse-all').hidden=next!=='diagram';$('#expand-all').hidden=next!=='diagram';
+  if(next==='components'&&nodes.has(selected)){const component=nodes.get(selected).component;if(component)liveComponentId=component.id;}
+  buildTrees();renderCurrent();renderDetails();
+}
+function revealNode(id){
+  if(!nodes.has(id))return;
+  let path=id;
+  while(path){collapsed.delete(path);const index=path.lastIndexOf('/');if(index<0)break;path=path.slice(0,index);}
+  selected=id;switchTab('diagram');selectNode(id);
+  const target=[...canvas.querySelectorAll('[data-node-container]')].find(element=>element.dataset.nodeContainer===id);
+  target?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function refresh(){buildTrees();renderCurrent();renderDetails();}
+function setZoom(value){zoom=Math.min(1.75,Math.max(.25,value));canvas.style.zoom=String(zoom);$('#zoom-value').textContent=`${Math.round(zoom*100)}%`;}
+family.addEventListener('change',()=>{collapsed.clear();selected='';updateStates();refresh();viewport.scrollTo(0,0);});
+stateSelect.addEventListener('change',()=>{collapsed.clear();refresh();});
+filter.addEventListener('input',renderCurrent);
+document.querySelector('.tabs').addEventListener('click',event=>{const button=event.target.closest('[data-tab]');if(button)switchTab(button.dataset.tab);});
+canvas.addEventListener('click',event=>{
+  const collapseButton=event.target.closest('[data-collapse]');if(collapseButton){const id=collapseButton.dataset.collapse;if(collapsed.has(id))collapsed.delete(id);else collapsed.add(id);renderDiagram();return;}
+  const nodeButton=event.target.closest('[data-node]');if(nodeButton)selectNode(nodeButton.dataset.node);
+});
+$('#part-view').addEventListener('click',event=>{const button=event.target.closest('[data-part-row]');if(button)revealNode(button.dataset.partRow);});
+$('#collapse-all').onclick=()=>{for(const node of nodes.values())if(node.children.length)collapsed.add(node.id);renderDiagram();};
+$('#expand-all').onclick=()=>{collapsed.clear();renderDiagram();};
+$('#zoom-out').onclick=()=>setZoom(zoom-.1);$('#zoom-in').onclick=()=>setZoom(zoom+.1);$('#zoom-reset').onclick=()=>setZoom(1);
+$('#zoom-fit').onclick=()=>{const columns=canvas.querySelectorAll('.column').length;if(columns)setZoom(Math.min(1,viewport.clientWidth/(columns*286+38)));};
+$('#toggle-details').onclick=event=>{const hidden=$('#layout').classList.toggle('no-detail');event.currentTarget.setAttribute('aria-pressed',String(hidden));event.currentTarget.textContent=hidden?'Show inspector':'Hide inspector';};
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('#layout').classList.toggle('no-detail');}};
+viewport.addEventListener('wheel',event=>{if(event.ctrlKey){event.preventDefault();setZoom(zoom+(event.deltaY>0?-.1:.1));}},{passive:false});
+let drag=null;
+viewport.addEventListener('pointerdown',event=>{if(event.button!==0||event.target.closest('button'))return;drag={x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};viewport.setPointerCapture(event.pointerId);viewport.style.cursor='grabbing';});
+viewport.addEventListener('pointermove',event=>{if(drag){viewport.scrollLeft=drag.left+drag.x-event.clientX;viewport.scrollTop=drag.top+drag.y-event.clientY;}});
+function endDrag(){drag=null;viewport.style.cursor='';}
+viewport.addEventListener('pointerup',endDrag);viewport.addEventListener('pointercancel',endDrag);
+mountInspectorPanels();updateStates();refresh();
+const requestedTab=new URLSearchParams(location.search).get('tab');
+if(requestedTab!=='diagram'){selected='input';switchTab(requestedTab==='parts'?'parts':'components');}
+</script></body></html>

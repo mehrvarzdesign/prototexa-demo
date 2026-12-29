@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prototexa · Design System Dev</title><meta name="description" content="پیش‌نمایش دیزاین‌سیستم و اجزای پایلوت پروتوتکسا"><meta property="og:type" content="website"><meta property="og:title" content="دیزاین‌سیستم پروتوتکسا"><meta property="og:description" content="پیش‌نمایش توسعهٔ پروتوتکسا"><meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box} :root{--primary:#1e1e1e;--accent:#1a6cd5;--bg:#f3f5f8;--surface:#fff;--text:#253349;--muted:#67768a;--line:#dce3ed;--soft:#eaf2ff;--danger:#b42318;--success:#146344;--warning:#874400;--radius:8px;--control:40px;--pad:12px} body{margin:0;background:var(--bg);color:var(--text);font:14px/1.7 IRANYekan,Vazirmatn,Tahoma,sans-serif} body.dark{--bg:#15191f;--surface:#20262f;--text:#e7edf6;--muted:#a6b4c6;--line:#394454;--soft:#233b5d;--accent:#78b3ff;--danger:#ffaaa2;--success:#91e1b4;--warning:#ffca83} body[data-density=compact]{--control:32px;--pad:8px} body[data-density=comfortable]{--control:48px;--pad:16px} button,input,select,textarea{font:inherit;color:inherit} button, input, select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);min-height:var(--control);padding:0 var(--pad)} button{cursor:pointer} button:hover:not(:disabled){border-color:var(--accent)} button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px} button:disabled,input:disabled,select:disabled{opacity:.48;cursor:not-allowed} a{color:var(--accent)} h1,h2,h3,p{margin:0} h1{font-size:25px;color:var(--text)} h2{font-size:17px} h3{font-size:14px} small,.muted{color:var(--muted)} .top{height:auto;min-height:64px;padding:12px 24px;background:#1e1e1e;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.mark{width:32px;height:32px;background:#1a6cd5;border-radius:9px;display:grid;place-items:center;font:bold 19px sans-serif}.brand strong{font-size:16px;direction:ltr}.brand small{color:#b2bfd0}.top select,.top button{background:#2c3038;color:white;border-color:#4b5563;min-height:34px}.bar,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.layout{max-width:1600px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 64px)} aside{border-inline-end:1px solid var(--line);background:var(--surface);padding:22px 16px} aside input{width:100%;margin:10px 0 18px} .nav{display:grid;gap:4px}.nav button{text-align:start;border:0;background:transparent;min-height:36px;display:flex;align-items:center;justify-content:space-between}.nav button.active{background:var(--soft);color:var(--accent);font-weight:bold}.nav small{font:11px monospace}.navgroup{margin:12px 8px 4px;color:var(--muted);font-size:12px}main{padding:28px;min-width:0;display:grid;gap:16px;align-content:start}.title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:12px}.tag.success{background:#e4f4ec;color:#146344}.tag.warning{background:#fff0db;color:#874400}.tag.neutral{background:var(--bg);color:var(--muted)} .panel{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:18px;min-width:0}.panel h2{margin-bottom:12px}.notice{border-inline-start:3px solid var(--accent);padding:10px 14px;background:var(--soft);border-radius:8px;color:var(--text);font-size:13px}.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.flow button{flex:1;min-width:100px;padding:10px;display:grid;gap:3px;text-align:center}.flow button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accent)}.flow i{color:var(--muted);font-style:normal}.grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px}.preview{min-width:0}.preview-frame{min-height:235px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:24px;display:grid;place-items:center;overflow:auto}.stage{width:100%;max-width:100%;margin:auto;transition:width .2s}.stage.mobile{width:375px}.stage.tablet{width:768px}.stage>*{max-width:100%}.preview-frame .stage>div{margin:auto}.controls{display:grid;gap:12px}.controls label{display:grid;gap:4px;color:var(--muted);font-size:12px}.controls input,.controls select{width:100%;color:var(--text)}.controls .check{display:flex;gap:10px;align-items:center}.controls input[type=checkbox]{width:18px;min-height:18px;accent-color:var(--accent)}.solid{background:#1a6cd5;color:white;border-color:#1a6cd5}.primary{background:#1e1e1e;color:white;border-color:#1e1e1e}.outline{border-color:var(--accent);color:var(--accent)}.text-button{border-color:transparent;background:transparent;color:var(--accent)}.danger{color:var(--danger);border-color:var(--danger)}.invalid{border-color:var(--danger)}.helper{font-size:12px;color:var(--muted)}.helper.error{color:var(--danger)}.demo-field{display:grid;gap:6px;width:min(100%,320px)}.demo-field input,.demo-field select{width:100%}.sample-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:150px}.sample-card strong{display:block;font-size:26px;margin-top:5px}.badge{display:inline-block;background:var(--soft);color:var(--accent);border-radius:6px;padding:4px 10px;font-size:12px}.badge.draft{background:var(--surface);border:1px solid var(--line);color:var(--muted)}.badge.approved{background:#e4f4ec;color:#146344}.badge.returned{background:#fff0db;color:#874400}.sample-nav{background:#1e1e1e;padding:6px;border-radius:8px;color:white;display:flex;gap:4px;flex-wrap:wrap}.sample-nav button{border:0;background:transparent;color:white}.sample-nav button[aria-pressed=true]{background:#e8f1ff;color:#124d9b}.table-wrap{overflow:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;text-align:start;}th,td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}th{background:var(--bg);color:var(--muted);font-size:12px}tr:last-child td{border:0}.empty{padding:30px;text-align:center;color:var(--muted)}.state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.state{border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px;justify-items:start;min-width:0}.state .demo-field{width:100%}.state input,.state select{min-width:0;max-width:100%}.state small{direction:ltr}.sim-hover{box-shadow:inset 0 0 0 2px #82baff}.sim-active{filter:brightness(.84)}.sim-focus{outline:3px solid var(--accent);outline-offset:2px}.anatomy{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,42%);align-items:center;gap:16px;background:var(--bg);padding:16px;border-radius:8px}.anatomy-demo{min-height:105px;display:grid;place-items:center;border:1px dashed var(--line);position:relative;padding:12px}.anatomy-list{display:grid;gap:6px}.anatomy-list button{text-align:start;height:auto;font-size:12px;min-height:32px}.anatomy-list button[aria-pressed=true]{background:var(--soft);border-color:var(--accent)}.highlight-part{outline:3px dashed var(--accent);outline-offset:3px}.token-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px}.swatch{height:48px;border-radius:6px;border:1px solid var(--line)}.token-item{border:1px solid var(--line);padding:10px;border-radius:8px}.token-item code{font-size:11px;direction:ltr;display:block}.source-links{display:flex;flex-wrap:wrap;gap:16px}.sources{font-size:12px}.chip{border:1px solid var(--line);background:var(--bg);padding:4px 8px;border-radius:6px}.spinner{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}@keyframes spin{to{transform:rotate(360deg)}}.toast{background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--accent);padding:12px;border-radius:8px;box-shadow:0 8px 20px #0001}.modal{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);max-width:90vw;width:360px;padding:20px}.modal::backdrop{background:#0006}.modal form{display:grid;gap:12px}.modal .row{justify-content:flex-end}.output{min-height:24px;padding:3px 0;color:var(--muted);font-size:12px}.code{white-space:pre-wrap;direction:ltr;text-align:left;overflow:auto;border-radius:8px;background:#1e2530;color:#dbe7f7;padding:14px;font:12px/1.7 monospace}.source-img{display:block;max-width:100%;max-height:450px;object-fit:contain;margin:auto}.source-box{margin-top:10px}.coverage{columns:2;column-gap:20px}.coverage div{break-inside:avoid;margin-bottom:6px}.hidden,[hidden]{display:none!important} @media(max-width:900px){.layout{grid-template-columns:1fr}aside{border-inline-end:0;border-bottom:1px solid var(--line);padding:12px}.nav{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.navgroup{grid-column:1/-1;margin:4px}main{padding:16px}.grid{grid-template-columns:1fr}.controls{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.top{padding:12px 16px}}@media(max-width:480px){.anatomy{grid-template-columns:1fr}.coverage{columns:1}.preview-frame{padding:12px}.flow i{display:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.input-shell{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding-inline:9px;background:var(--surface)}.input-shell.invalid{border-color:var(--danger)}.input-shell input{border:0;background:transparent;padding:0 3px}.input-extension{display:flex;min-width:20px;align-items:center;justify-content:center;color:var(--muted)}.input-extension.error{color:var(--danger)}
+.input-field[data-input-state=success]{--input-feedback:var(--success)}
+.input-field[data-input-state=error]{--input-feedback:var(--danger)}
+.input-field[data-input-state=disabled]{--input-feedback:var(--muted)}
+.input-field [data-input-frame]{min-width:0}
+.input-field[data-input-state] [data-input-frame]{border-color:var(--input-feedback,var(--line))}
+.input-field[data-input-state] :is(.helper,[data-part=trailingExtension]){color:var(--input-feedback,var(--muted))}
+.input-field[data-input-state=disabled] [data-input-frame]{background:var(--bg);border-color:var(--line)}
+
+.presentation{max-width:1552px;margin:16px auto;display:grid;grid-template-columns:1.55fr 1fr;gap:24px;padding:clamp(24px,5vw,68px);border-radius:24px;background:radial-gradient(ellipse at 12% 0%,#143a6d,transparent 58%),#121c2c;color:#fff}.presentation a{color:#dbeaff}.presentation h1{font-size:clamp(30px,5vw,60px);line-height:1.3;color:#fff;margin-block:12px}.presentation p{color:#c3d4ec;margin-bottom:20px}.presentation .brand-home{text-decoration:none;letter-spacing:.08em}.presentation .row{gap:16px}.presentation-action{border-radius:8px;background:#1a6cd5;padding:10px 16px;text-decoration:none;color:#fff!important}.presentation-map{display:grid;align-content:center;gap:8px;padding:16px;background:#ffffff0b;border:1px solid #ffffff32;border-radius:16px}.presentation-map span{color:#bad0ed}.presentation-map strong{padding:8px 12px;border-inline-start:2px solid #78b3ff;background:#ffffff10;border-radius:4px}.kit-toggle{display:flex;align-items:center;gap:8px}.kit-toggle input{width:18px!important;min-height:18px!important;accent-color:#1a6cd5}.kit-sample fieldset{border:1px solid #9aa8b9;border-radius:8px}.kit-sample textarea{width:100%;padding:8px}.kit-sample output{display:block;margin-block:6px}.kit-sample strong{font-size:inherit}.kit-balance{display:grid;gap:6px}.kit-balance>div{display:flex;justify-content:space-between;gap:12px}.kit-status .invalid{color:inherit}@media(max-width:700px){.presentation{grid-template-columns:1fr;margin:8px}.presentation-map{grid-template-columns:1fr 1fr}.presentation-map span{grid-column:1/-1}}
+
+
+.account-picker{--picker-ink:var(--text);--picker-surface:var(--surface);--picker-line:var(--line);--picker-muted:var(--muted);--picker-bg:var(--bg);--picker-soft:var(--soft);--picker-accent:var(--accent)}
+
+.account-picker{color:var(--picker-ink);width:100%;min-width:0}
+.picker-field{display:grid;gap:4px;width:min(100%,250px);margin-inline:auto}
+.picker-field .picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:42px;padding:8px;border:1px solid #7b8492;border-radius:8px;text-align:start;background:var(--picker-surface);color:var(--picker-muted)}
+.picker-field .picker-trigger:disabled{background:var(--picker-bg);border-color:var(--picker-line)}
+.picker-panel{color:var(--picker-ink);background:var(--picker-surface);border:1px solid var(--picker-line);border-radius:16px;text-align:start;overflow:auto}
+dialog.picker-panel{width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:20px;margin:auto}
+dialog.picker-panel::backdrop{background:#121c2c99}
+.picker-specimen{padding:12px;width:100%}
+.picker-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;background:transparent;color:inherit;padding:0;border:0}
+.picker-heading h3{margin:0;font-size:18px}
+.picker-heading .picker-close{min-width:36px;min-height:36px;padding:0;color:inherit}
+.picker-panel p{margin:4px 0 12px;color:var(--picker-muted)}
+.picker-search{display:grid;gap:4px;margin-bottom:12px;min-width:0}
+.picker-search input{min-width:0;width:100%}
+.picker-list{border:0;padding:0;margin:0;min-width:0;max-height:190px;overflow:auto}
+.picker-list legend{font-size:12px;color:var(--picker-muted);padding:0 0 4px}
+.picker-option{display:grid;grid-template-columns:16px 1fr auto;align-items:center;gap:8px;border:1px solid var(--picker-line);border-radius:8px;padding:8px;margin-block:4px;cursor:pointer}
+.picker-option:has(input:checked){border-color:var(--picker-accent);background:var(--picker-soft)}
+.picker-option input[type=radio]{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--picker-accent)}
+.picker-option bdi{font-size:12px;color:var(--picker-muted)}
+.picker-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
+.picker-announcement{display:block;color:var(--picker-muted);font-size:12px;text-align:center;margin-top:4px}
+.account-picker [hidden]{display:none!important}
+
+.ptx-icon{display:inline-block;flex:none;vertical-align:middle}
+.ptx-icon-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr));gap:8px;width:100%;margin:0}
+.ptx-icon-grid li{display:grid;justify-items:center;gap:4px;padding:8px 4px;background:var(--bg,var(--p-bg,#f3f5f8));border-radius:8px;text-align:center;overflow-wrap:anywhere;font-size:11px}
+.dark .ptx-icon,.preview-canvas[data-theme=dark] .ptx-icon{filter:brightness(0) invert(1)}
+dialog.picker-panel{width:min(544px,calc(100% - 32px));padding:24px}
+.picker-sr{position:absolute;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0!important}
+.picker-panel .picker-search{position:relative;display:block}
+.picker-search input{padding-inline-end:40px!important}
+.picker-search .ptx-icon{position:absolute;inset-inline-end:10px;inset-block-start:50%;transform:translateY(-50%);pointer-events:none}
+.picker-panel .picker-option{grid-template-columns:minmax(0,1fr) 64px 24px;border-color:transparent;margin:2px 0;padding:10px 8px;min-height:44px}
+.picker-panel .picker-option:focus-within{outline:2px solid var(--picker-accent);outline-offset:-2px}
+.picker-panel .picker-option:has(input:checked){background:var(--picker-soft)}
+.picker-check{visibility:hidden}.picker-option:has(input:checked) .picker-check{visibility:visible}
+.picker-panel .picker-close{display:grid;place-items:center;flex:none;background:var(--picker-bg);border-color:transparent}
+.picker-panel .picker-actions button{min-width:min(128px,100%)}
+.picker-panel .picker-actions button.solid:not(:disabled){background:#121212;color:#fff;border-color:#121212}
+.picker-panel .picker-actions button.solid:disabled{background:var(--picker-bg);color:var(--picker-muted);border-color:var(--picker-line);opacity:1}
+.picker-panel .picker-load,.picker-panel .picker-empty{text-align:center;border-radius:8px;background:var(--picker-bg);padding:16px;margin:0}
+.picker-panel .picker-load .ptx-icon{display:block;margin:0 auto 4px}
+.picker-panel .picker-load-error{background:#fceced;color:#a32838}
+.picker-panel .picker-load-error p{color:inherit}
+.dark .picker-panel .picker-load-error,.preview-canvas[data-theme=dark] .picker-panel .picker-load-error{background:#451e28;color:#ffc4ca}
+</style><style>.button-studio{max-width:1320px;margin:32px auto;padding:clamp(16px,4vw,48px);background:#f2f5fb;color:#172033;border:1px solid #d5deed;border-radius:24px}.studio-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:24px;border-radius:18px;background:linear-gradient(125deg,#18375d,#111827);color:#fff}.studio-head h2{font-size:clamp(24px,4vw,48px);margin:8px 0}.studio-head a{color:#d8eaff}.studio-controls{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:24px 0}.studio-controls label{display:flex;align-items:center;gap:8px}.studio-controls select{background:#fff;color:#172033;padding:8px;border:1px solid #8294ae;border-radius:8px}.studio-controls output{direction:ltr;font-family:monospace}.studio-group{background:#fff;border:1px solid #d5deed;border-radius:16px;padding:16px;margin:10px 0}.studio-group h3{margin:0 0 14px}.studio-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:16px}.studio-row>div{display:grid;gap:8px;font-size:13px}.studio-sample{height:44px;display:flex;gap:8px;align-items:center;justify-content:center;border:1px solid transparent;font-weight:bold}.studio-controls select:focus-visible,.studio-head a:focus-visible{outline:3px solid #286adb;outline-offset:3px}
+
+</style><style>#family-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}#family-grid article{min-width:0;background:#fff;color:#172033;border:1px solid #d5deed;border-radius:16px;padding:16px}#family-grid h3{margin:0 0 16px;font-size:15px}#family-grid .family-sample{overflow:auto;min-width:0}#family-grid :is(button,input,select,textarea):not([type=checkbox],[type=radio]),#family-grid [role=switch]{border-radius:var(--family-radius)!important}#family-grid [data-field-state=Error] :is(input,select){border:1px solid #a81d32}#family-grid [data-field-state=Success] :is(input,select){border:1px solid #087758}#family-grid [data-field-state=Hover] :is(input,select){border:1px solid #164e9c}#family-grid [data-field-state=Focus] :is(input,select){outline:2px solid #286adb;outline-offset:1px}#family-grid .studio-field{display:grid;gap:8px}#family-grid .studio-field :is(input,select){box-sizing:border-box;width:100%;height:44px;background:#fff;color:#172033;border:1px solid #8294ae;padding:0 12px}#family-grid .studio-field :disabled{background:#e4e9f1;color:#536580}
+
+</style><style>#catalog-shell{align-items:start}#catalog-shell>aside{position:sticky;top:0;max-height:100dvh;overflow:auto;align-self:start;scrollbar-gutter:stable}#catalog-shell>main{min-width:0}#catalog-shell .button-studio{margin:18px 0;padding:clamp(12px,3vw,30px)}#catalog-shell #presentation{margin:0 0 20px;max-width:none}#catalog button[aria-current=page]{font-weight:750}#catalog button:focus-visible,#sidebar-toggle:focus-visible{outline:2px solid #286adb;outline-offset:2px}#sidebar-toggle{display:none}#catalog-shell [hidden]{display:none!important}@media(max-width:850px){#catalog-shell{grid-template-columns:1fr}#catalog-shell>aside{position:static;max-height:none;overflow:visible}#sidebar-toggle{display:inline-flex}#sidebar-content{max-height:55dvh;overflow:auto;padding:8px 3px}#sidebar-toggle[aria-expanded=false]+#sidebar-content{display:none}}
+
+</style><style>#catalog-shell :is(.preview-frame,.stage,.state-grid,.state,.anatomy,.anatomy-demo,.family-sample){min-inline-size:0;max-inline-size:100%}#catalog-shell :is(#record-table,[id$="-record-table"]){max-inline-size:100%;overflow-x:auto}#catalog-shell .state{overflow:auto}#catalog-shell .state-grid{grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr))}#catalog-shell .anatomy-demo{overflow:auto}.dialog-specimen{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}body.dark #family-grid article{background:var(--surface);color:var(--text);border-color:var(--line)}
+
+</style><style>.prototype-view{min-width:0;display:grid;gap:16px}.prototype-header{padding:clamp(16px,4vw,36px);border-radius:18px;background:linear-gradient(125deg,#18375d,#111827);color:#e6efff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}.prototype-header h1{font-size:clamp(24px,4vw,40px);color:white;margin:6px 0}.prototype-actions{display:flex;flex-wrap:wrap;gap:12px}.prototype-actions a{padding:8px 12px;border:1px solid #6c88b0;border-radius:8px;color:#e6efff}.prototype-steps{display:flex;flex-wrap:wrap;gap:12px 32px;padding:12px 32px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}.prototype-view iframe{display:block;width:100%;height:clamp(520px,76dvh,1000px);border:1px solid var(--line);border-radius:12px;background:#fff}.prototype-entry{margin-block:0 12px}.prototype-shortcut{display:inline-block;padding:8px 12px}
+
+</style><style>:root {
+  --ptx-line-compact: 20px;
+  --ptx-line-standard: 24px;
+}
+
+/* Size each icon box to the text line it accompanies. */
+.ptx-icon[data-line-icon], .spinner[data-line-icon] {
+  inline-size: 1lh;
+  block-size: 1lh;
+  flex: none;
+  vertical-align: middle;
+}
+
+.ptx-icon[data-line-icon] {
+  display: inline-block;
+  background-color: currentColor;
+  mask: var(--ptx-icon-art) center / contain no-repeat;
+}
+.dark .ptx-icon[data-line-icon], .preview-canvas[data-theme="dark"] .ptx-icon[data-line-icon] {
+  filter: none;
+}
+
+:is(.studio-sample, .input-shell, .search-with-icon, .picker-option, .picker-load) {
+  line-height: var(--ptx-line-standard);
+}
+body :is(.sample-button, .picker-trigger, .picker-close, [data-action="dismiss"], [data-kit-dismiss]),
+body .preview-canvas :is(.sample-button, .picker-trigger, .picker-close, [data-action="dismiss"], [data-kit-dismiss]) {
+  line-height: var(--control-line, var(--ptx-line-standard));
+}
+body .sample-button, body .preview-canvas .sample-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.sample-button [data-part="icon"], .ptx-spin { display: inline-flex; }
+.ptx-spin { animation: ptx-icon-spin 0.7s linear infinite; }
+@keyframes ptx-icon-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ptx-spin { animation: none; } }
+
+.search-with-icon {
+  display: block;
+  position: relative;
+  min-inline-size: 0;
+}
+.search-with-icon > .ptx-icon {
+  position: absolute;
+  inset-inline-start: 10px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+body :is(.input-shell, .search-with-icon, .picker-search) > input,
+body .preview-canvas :is(.input-shell, .search-with-icon, .picker-search) > input {
+  line-height: inherit;
+}
+body .search-with-icon > input,
+body .preview-canvas .search-with-icon > input,
+#family-grid .studio-field .search-with-icon > input {
+  inline-size: 100%;
+  padding-inline-start: calc(1lh + 18px);
+}
+#family-grid .studio-field .field-end-icon > input {
+  padding-inline-start: 12px;
+  padding-inline-end: calc(1lh + 18px);
+}
+.field-end-icon > .ptx-icon {
+  inset-inline-start: auto;
+  inset-inline-end: 10px;
+}
+.picker-panel .picker-search {
+  line-height: var(--ptx-line-standard);
+}
+.picker-panel .picker-search > input {
+  padding-inline-end: calc(1lh + 18px) !important;
+}
+.picker-panel .picker-option {
+  grid-template-columns: minmax(0, 1fr) 64px 1lh;
+}
+
+body select:not([multiple]):not([size]),
+body .preview-canvas select:not([multiple]):not([size]),
+#family-grid .studio-field select:not([multiple]):not([size]) {
+  appearance: none;
+  line-height: var(--ptx-line-standard);
+  padding-inline-end: calc(1lh + 16px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23768091' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 6px center;
+  background-repeat: no-repeat;
+  background-size: 1lh 1lh;
+}
+body select:not([multiple]):not([size]):dir(rtl),
+body .preview-canvas select:not([multiple]):not([size]):dir(rtl),
+#family-grid .studio-field select:not([multiple]):not([size]):dir(rtl) {
+  background-position: left 6px center;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  box-sizing: border-box;
+  inline-size: 1lh;
+  block-size: 1lh;
+  padding: 0;
+}
+@media (forced-colors: active) {
+  body select:not([multiple]):not([size]),
+  body .preview-canvas select:not([multiple]):not([size]),
+  #family-grid .studio-field select:not([multiple]):not([size]) {
+    appearance: auto;
+    background-image: none;
+  }
+}
+
+#catalog .catalog-icons {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 10px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+#catalog .catalog-icons:hover { background: var(--soft); }
+#catalog .catalog-icons:focus-visible { outline: 2px solid #286adb; outline-offset: 2px; }
+
+.picker-panel .picker-heading .picker-close {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+
+:is(.sample-card, .kit-status, .kit-balance, .toast, .kit-sample td):has([data-line-icon]) {
+  line-height: var(--ptx-line-standard);
+}</style></head>
+<body data-density="default">
+<header class="top"><div class="brand"><span class="mark">P</span><div><strong>Prototexa / Dev</strong><br><small>Design System Playground</small></div></div><div class="bar"><a href="inspector.html" style="color:white;font-weight:bold;text-decoration:none;border:1px solid #657080;border-radius:8px;padding:5px 12px">Component Inspector ↗</a><button id="theme" aria-pressed="false">☾ Dark</button><button id="direction" aria-pressed="false">RTL</button><select id="density" aria-label="تراکم"><option value="default">Default</option><option value="compact">Compact</option><option value="comfortable">Comfortable</option></select><select id="viewport" aria-label="عرض پیش‌نمایش"><option value="desktop">Desktop</option><option value="tablet">Tablet</option><option value="mobile">Mobile</option></select></div></header>
+<section id="presentation" class="presentation" aria-labelledby="presentation-title"><div class="presentation-copy"><a class="brand-home" href="design-system.html">Prototexa</a><h1 id="presentation-title">دیزاین‌سیستم پروتوتکسا</h1><p>کتابخانهٔ اجزا، حالت‌های تعاملی و الگوی ثبت و بازبینی سند حسابداری.</p><div class="row"><a class="presentation-action" href="studio.html">ناوبری، پالت و کنترل‌ها ←</a><a class="presentation-action" href="index.html">ورود و ثبت‌نام</a><a href="index.html#empty">پیشخوان خالی</a><a href="index.html#dashboard">پیشخوان شرکت</a><a href="icons.html">آیکون‌ها</a><a href="?prototype=journal">اجرای نمونهٔ ثبت سند ←</a><a href="#family-studio">استودیوی اجزا</a><a href="#button-studio">استودیوی دکمه‌ها</a><a href="#component-catalog">مرور کامپوننت‌ها</a><a href="figma-library.html">مرجع Figma</a></div></div><div class="presentation-map" aria-label="مسیر گردش سند"><span>گردش سند حسابداری</span><strong>پیش‌نویس</strong><strong>کنترل تراز</strong><strong>بازبینی</strong><strong>تأیید یا اصلاح</strong></div></section><section id="button-studio" class="button-studio" dir="rtl" aria-labelledby="studio-title"><div class="studio-head"><div><p>Prototexa / Button Studio</p><h2 id="studio-title">استودیوی دکمه‌ها</h2><p>رنگ، گردی گوشه و حالت را کنار هم مقایسه کنید.</p></div><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa?node-id=144-1844">ماتریس در Figma ↗</a></div><div class="studio-controls"><label>شعاع گوشه <select id="studio-radius"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label><label>نوع دکمه <select id="studio-tone"><option value="">همهٔ رنگ‌ها</option><option value="Primary">اصلی</option><option value="Secondary">ثانویه</option><option value="Destructive">مخرب</option><option value="Ghost">کم‌تأکید</option></select></label><output id="studio-token" aria-live="polite"></output></div><div id="studio-grid"></div><p>برای عمل اصلی از رنگ اصلی، برای اقدام‌های برگشت‌ناپذیر از رنگ مخرب و برای اقدام‌های کم‌اولویت از نوع ثانویه یا کم‌تأکید استفاده کنید. حالت‌های این بخش برای مقایسه ثابت نمایش داده می‌شوند.</p></section>
+<script src="components.js"></script><script>
+(() => {
+ const radius = document.querySelector('#studio-radius');
+ const tone = document.querySelector('#studio-tone');
+ const grid = document.querySelector('#studio-grid');
+ const token = document.querySelector('#studio-token');
+ const tones = {Primary:['اصلی','#1a5cb8','#164e9c','#113c7a','#fff'],Secondary:['ثانویه','#fff','#ecf4ff','#dbeaff','#164e9c'],Destructive:['مخرب','#a81d32','#8f1628','#781322','#fff'],Ghost:['کم‌تأکید','#f2f5fb','#e4ecf9','#d7e4f6','#243b5c']};
+ const states = ['عادی','هاور','فشرده','فوکوس','غیرفعال','در حال بارگذاری'];
+ function render() {
+   grid.replaceChildren();
+   token.textContent = 'radius: ' + radius.value + 'px';
+   Object.entries(tones).filter(([name]) => !tone.value || name === tone.value).forEach(([name,[label,base,hover,press,ink]]) => {
+     const group = document.createElement('section');
+     group.className = 'studio-group';
+     const title = document.createElement('h3');
+     title.textContent = label + ' · ' + base.toUpperCase();
+     group.append(title);
+     const row = document.createElement('div');
+     row.className = 'studio-row';
+     states.forEach((state,index) => {
+       const item = document.createElement('div');
+       const caption = document.createElement('span');
+       caption.textContent = state;
+       const preview = document.createElement('span');
+       preview.className = 'studio-sample';
+       preview.style.borderRadius = radius.value + 'px';
+       preview.style.background = [base,hover,press,base,'#e4e9f1',base][index];
+       preview.style.color = index === 4 ? '#536580' : ink;
+       if (name === 'Secondary') preview.style.borderColor = '#8294ae';
+       if (index === 3) preview.style.outline = '3px solid #286adb';
+       if (index === 5) preview.insertAdjacentHTML('beforeend', `<span class="ptx-spin">${ptxIcon('loader')}</span>`);
+       preview.append(index === 5 ? 'در حال ثبت…' : 'ثبت سند');
+       item.append(caption,preview); row.append(item);
+     });
+     group.append(row); grid.append(group);
+   });
+ }
+ radius.addEventListener('change',render); tone.addEventListener('change',render);render();
+})();
+</script>
+<section id="family-studio" class="button-studio" dir="rtl" aria-labelledby="family-title"><div class="studio-head"><div><p>Prototexa / Component Studios</p><h2 id="family-title">استودیوی کامپوننت‌ها</h2><p>یک خانواده را انتخاب کنید و حالت‌ها را کنار هم ببینید.</p></div><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa?node-id=148-1860">فهرست خانواده‌ها در Figma ↗</a></div><div class="studio-controls"><label>خانواده <select id="family-pick"></select></label><label>شعاع کنترل‌ها <select id="family-radius"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label><output id="family-count" aria-live="polite"></output></div><p id="family-description"></p><div id="family-grid"></div></section><div class="layout" id="catalog-shell"><aside aria-label="کتابخانهٔ اجزا"><h2>کتابخانه</h2><button id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar-content">فهرست کامپوننت‌ها</button><div id="sidebar-content"><input id="search" type="search" placeholder="جست‌وجوی کامپوننت" aria-label="جست‌وجوی کتابخانه"><nav class="nav" id="catalog" aria-label="کامپوننت‌ها"></nav></div></aside><main id="component-catalog"><section id="prototype-view" class="prototype-view" hidden aria-labelledby="prototype-title">
+<div class="prototype-header"><div><p>Prototexa / Interactive prototypes</p><h1 id="prototype-title" tabindex="-1"></h1><p id="prototype-description"></p></div><div class="prototype-actions"><a id="prototype-full" target="_blank" rel="noopener">باز کردن دمو در تب جدید ↗</a><a href="https://www.figma.com/proto/CHNcvYwBWDDfQLReQz91ei/Prototexa?node-id=140-1853&amp;starting-point-node-id=140%3A1853" target="_blank" rel="noopener">مسیر طراحی در Figma ↗</a></div></div>
+<ol id="prototype-steps" class="prototype-steps" aria-label="مراحل پیشنهادی برای امتحان"></ol>
+<div id="prototype-frames"></div></section>
+<div class="title"><div><p class="muted">Design system / Developer playground</p><h1 id="name" tabindex="-1">نمای کلی</h1><p class="muted" id="description"></p></div><span class="tag" id="status">پیش‌نمایش توسعه</span></div>
+<div class="notice" id="catalog-notice">منبع جاری: پیش‌نمایش HTML کاسکا و گاتس. رنگ‌ها #1E1E1E و #1A6CD5 هستند؛ سند قبلی برند #121212 و #1677FF را ذکر کرده است. حالت‌ها و کنترل‌های افزوده برای ارزیابی محلی پیشنهاد شده‌اند.</div>
+<section class="panel" id="architecture"><h2>دیاگرام معماری کتابخانه</h2><div class="flow" id="flow"></div><p class="muted output" id="flowtext"></p></section>
+<div id="overview"><section class="panel"><h2>توکن‌های مشاهده‌شده و نمونهٔ اجرایی</h2><div class="token-grid" id="tokens"></div><p class="muted" style="margin-top:12px">فونت منبع IRANYekan با Tahoma جایگزین؛ در این محیط فونت محلی Vazirmatn در صورت وجود هم قابل استفاده است. فاصله‌ها مضرب ۴px هستند.</p></section><section class="panel" style="margin-top:16px"><h2>پوشش و اقلام باقی‌مانده</h2><div id="coverage" class="coverage"></div></section></div>
+<div id="component" hidden><div class="grid"><section class="panel preview"><div class="title"><h2>پیش‌نمایش زنده</h2><span class="tag neutral" id="sizeLabel">Desktop</span></div><div class="preview-frame"><div class="stage" id="stage"></div></div><div id="result" class="output" role="status" aria-live="polite">آمادهٔ تست</div></section><section class="panel"><h2>Properties</h2><div class="controls" id="controls"></div><button id="resetControls" style="margin-top:14px;width:100%">بازنشانی تنظیمات</button></section></div><div class="grid" style="margin-top:16px"><section class="panel"><h2>حالت‌ها و Variants</h2><div class="state-grid" id="states"></div></section><section class="panel"><h2>دیاگرام Anatomy</h2><div class="anatomy"><div class="anatomy-demo" id="anatomyDemo"></div><div class="anatomy-list" id="anatomyParts"></div></div><p class="output" id="anatomyInfo"></p></section></div><section class="panel" style="margin-top:16px"><div class="title"><h2>نمونهٔ HTML اجرایی</h2><button id="copyCode">کپی</button></div><pre class="code" id="snippet"></pre></section></div>
+<section class="panel" id="reference-panel"><h2>تعریف‌های کتابخانهٔ مرجع</h2><p>اجزای پایه و ترکیب‌های آن‌ها در برد Figma. نمونه‌های کدنویسی‌شده از فهرست کناری باز می‌شوند.</p><details><summary>نمایش ۵۵ تعریف مرجع</summary><ul class="coverage"><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1251">Divider  ·  10</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1252">Components/Link  ·  12</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1253">Breadcrumb  ·  4</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1254">Dropdown-Menu  ·  78</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1255">_dropdown/Menu-Item-Group(Deprecated)</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1256">Components/Dropdown/Menu-Item  ·  29</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1257">Dropdown-Trigger  ·  18</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1258">Dropdown-Trigger  ·  2</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1259">Inline-Menu-Item/2nd-Level  ·  35</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1260">Inline-Menu-Item/1st-Level  ·  45</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1261">Menu  ·  40</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1262">Inline-Menu-Item/Menu-Item  ·  2</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1263">Components/Steps-Item  ·  160</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1264">Components/Navigation-Steps-Item  ·  160</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1265">Components/Steps-Item-Icon  ·  5</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1266">Components/Steps-Item-Dot  ·  64</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1267">Input  ·  18</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1268">Search-Box  ·  54</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1270">Password  ·  9</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1271">Textarea  ·  48</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1272">Components/Input-Affix  ·  3</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1273">.Children-Icon</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1274">Input-Addon/Label</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1275">Input-Addon/Icon</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1276">Input-Addon/Cursor  ·  2</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1277">Components/Form-Size-Tokens  ·  5</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1278">Form-Item/Input  ·  36</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1279">Form-Item/Date-Picker-Range  ·  12</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1280">Form-Item/Date-Picker  ·  12</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1281">Form-Item/Switch  ·  12</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1282">Form-Item/Checkbox  ·  12</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1283">Form-Item/Radio  ·  12</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1284">Form-Item/Textarea  ·  12</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1285">Form-Item/Select  ·  36</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1286">Form-Item/Select-Multiple  ·  36</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1287">Form  ·  126</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1289">Vertical-Form-Item/Select  ·  36</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1290">Vertical-Form-Item/Select-Multiple  ·  36</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1291">Vertical-Form-Item/Textarea  ·  12</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1292">Vertical-Form-Item/Switch  ·  12</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1293">Vertical-Form-Item/Checkbox  ·  12</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1294">Vertical-Form-Item/Radio  ·  12</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1295">Vertical-Form-Item/Date-Picker-Range  ·  12</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1296">Vertical-Form-Item/Date-Picker  ·  12</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1297">Vertical-Form-Item/Input  ·  36</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1298">Form-Item/Radio-Button  ·  2</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1299">Vertical-Form-Item/Radio-Button-Group  ·  4</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1300">Form-Item/Upload  ·  24</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1301">Form-Item/Upload-Files  ·  24</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1302">Form-Item/Dragger  ·  24</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1303">Card-Head  ·  20</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1304">Card  ·  32</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1305">Button  ·  205</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1306">Button-Group  ·  10</a></li><li><a href="https://www.figma.com/design/CHNcvYwBWDDfQLReQz91ei/Prototexa-Design?node-id=137-1314">Vertical-Menu-Item/1st-Level  ·  25</a></li></ul></details></section>
+<section class="panel sources"><h2>خروجی‌های اولیه</h2><div class="source-links"><a href="casca-source.html" target="_blank">پیش‌نمایش کاسکا</a><a href="guts-source.html" target="_blank">پیش‌نمایش گاتس</a><a href="journal-entry.html" target="_blank">پروتوتایپ Journal Entry</a><a href="casca-review.png" target="_blank">تصویر بازبینی کاسکا</a></div></section>
+</main></div>
+<dialog id="dialog" class="modal"><form method="dialog"><h2>سند جدید</h2><p>نمونهٔ باز و بسته شدن پنجره در محیط توسعه.</p><label class="demo-field">شرح سند<input placeholder="مانند هزینه حمل"></label><div class="row"><button value="cancel">انصراف</button><button class="solid" value="saved">ذخیره نمونه</button></div></form></dialog>
+<script src="playground.js"></script></body></html>

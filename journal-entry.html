@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پروتوتایپ ثبت سند | پروتوتکسا</title>
+<meta name="description" content="تمرین ثبت سند، کنترل تراز و بازبینی داخلی با دادهٔ ساختگی">
+<meta property="og:type" content="website">
+<meta property="og:title" content="پروتوتایپ ثبت سند پروتوتکسا">
+<meta property="og:description" content="گردش تعاملی نمونهٔ سند حسابداری">
+<meta name="twitter:card" content="summary">
+<style>:root {
+  --primary: #1e1e1e;
+  --secondary: #1a6cd5;
+  --surface: #fff;
+  --canvas: #f5f7f9;
+  --border: #8793a2;
+  --selected: #e4f2fd;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-24: 24px;
+  color: var(--primary);
+  font: 14px/24px IRANYekan, Tahoma, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); }
+main { max-inline-size: 960px; margin-inline: auto; padding: var(--space-24); }
+h1 { font-size: 24px; }
+.account-demo { background: var(--canvas); padding: var(--space-24); max-inline-size: 320px; border-radius: var(--space-12); }
+.account-select { position: relative; margin-block-start: var(--space-4); }
+.account-trigger, .account-option {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-8); inline-size: 100%; min-block-size: 44px;
+  padding: var(--space-8); text-align: start; color: inherit; font: inherit;
+}
+.account-trigger { background: var(--surface); border: 1px solid var(--border); border-radius: var(--space-8); }
+.account-trigger[data-empty="true"] { color: #526074; }
+.account-trigger:focus-visible, .account-trigger[aria-expanded="true"] { outline: 2px solid var(--secondary); outline-offset: -2px; }
+.account-options {
+  position: absolute; inset-inline: 0; inset-block-start: calc(100% + var(--space-8));
+  max-block-size: 184px; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--surface); border: 1px solid #dce3ed; border-radius: var(--space-8);
+  padding: var(--space-4); box-shadow: 0 4px 12px #17232e26;
+}
+.account-option { border-radius: var(--space-4); cursor: pointer; }
+.account-option[aria-selected="true"] { background: var(--selected); }
+.account-option[data-active="true"] { outline: 1px solid var(--secondary); outline-offset: -1px; }
+.account-code { display: flex; align-items: center; gap: var(--space-8); color: #526074; }
+.account-option[aria-selected="false"] .account-check { visibility: hidden; }
+</style>
+<style>
+*{box-sizing:border-box}body{display:block;margin:0;background:#f2f5fa;color:#192637;font:15px/1.65 IRANYekan,Tahoma,sans-serif}
+main{width:min(1120px,100%);margin:auto;padding:clamp(12px,4vw,36px);background:none;border:0}
+header{background:#142439;color:#fff;border-radius:20px;padding:clamp(16px,5vw,36px);margin-bottom:20px}header a{color:#bbdaff}h1{font-size:clamp(24px,4vw,40px);margin:8px 0}p,h2{margin:0 0 8px}h2{font-size:18px}
+section,.panel{background:#fff;border:1px solid #dce5f0;padding:16px;border-radius:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}.workspace{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:start}
+label{display:grid;gap:4px}input,select,textarea,button{font:inherit;border:1px solid #8793a2;border-radius:8px;background:#fff;color:inherit;padding:8px;min-width:0}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}button.primary{background:#1a6cd5;color:#fff;border-color:#1a6cd5}.account-trigger{width:100%}:focus-visible{outline:2px solid #1a6cd5;outline-offset:2px}
+fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:1px solid #dce5f0;border-radius:8px;margin:12px 0;padding:12px;min-width:0}fieldset label{min-width:0}legend{padding-inline:6px}.kit-balance{display:grid;gap:8px}.kit-balance div{display:flex;justify-content:space-between;border-bottom:1px solid #dce5f0;padding-bottom:6px}.state{display:inline-block;background:#e8f1ff;color:#154c94;padding:4px 12px;border-radius:999px}.notice{margin:12px 0;color:#154c94}.notice.error{color:#a12720}.log{padding-inline-start:18px}.account-options{z-index:5}
+dialog{max-width:min(460px,92vw);border:1px solid #dce5f0;border-radius:16px;padding:20px}dialog::backdrop{background:#13223799}dialog .row{margin-top:12px}[hidden]{display:none!important}@media(max-width:740px){.workspace,fieldset{grid-template-columns:1fr}}
+</style><style>:root {
+  --ptx-line-compact: 20px;
+  --ptx-line-standard: 24px;
+}
+
+/* Size each icon box to the text line it accompanies. */
+.ptx-icon[data-line-icon], .spinner[data-line-icon] {
+  inline-size: 1lh;
+  block-size: 1lh;
+  flex: none;
+  vertical-align: middle;
+}
+
+.ptx-icon[data-line-icon] {
+  display: inline-block;
+  background-color: currentColor;
+  mask: var(--ptx-icon-art) center / contain no-repeat;
+}
+.dark .ptx-icon[data-line-icon], .preview-canvas[data-theme="dark"] .ptx-icon[data-line-icon] {
+  filter: none;
+}
+
+:is(.studio-sample, .input-shell, .search-with-icon, .picker-option, .picker-load) {
+  line-height: var(--ptx-line-standard);
+}
+body :is(.sample-button, .picker-trigger, .picker-close, [data-action="dismiss"], [data-kit-dismiss]),
+body .preview-canvas :is(.sample-button, .picker-trigger, .picker-close, [data-action="dismiss"], [data-kit-dismiss]) {
+  line-height: var(--control-line, var(--ptx-line-standard));
+}
+body .sample-button, body .preview-canvas .sample-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.sample-button [data-part="icon"], .ptx-spin { display: inline-flex; }
+.ptx-spin { animation: ptx-icon-spin 0.7s linear infinite; }
+@keyframes ptx-icon-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ptx-spin { animation: none; } }
+
+.search-with-icon {
+  display: block;
+  position: relative;
+  min-inline-size: 0;
+}
+.search-with-icon > .ptx-icon {
+  position: absolute;
+  inset-inline-start: 10px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+body :is(.input-shell, .search-with-icon, .picker-search) > input,
+body .preview-canvas :is(.input-shell, .search-with-icon, .picker-search) > input {
+  line-height: inherit;
+}
+body .search-with-icon > input,
+body .preview-canvas .search-with-icon > input,
+#family-grid .studio-field .search-with-icon > input {
+  inline-size: 100%;
+  padding-inline-start: calc(1lh + 18px);
+}
+#family-grid .studio-field .field-end-icon > input {
+  padding-inline-start: 12px;
+  padding-inline-end: calc(1lh + 18px);
+}
+.field-end-icon > .ptx-icon {
+  inset-inline-start: auto;
+  inset-inline-end: 10px;
+}
+.picker-panel .picker-search {
+  line-height: var(--ptx-line-standard);
+}
+.picker-panel .picker-search > input {
+  padding-inline-end: calc(1lh + 18px) !important;
+}
+.picker-panel .picker-option {
+  grid-template-columns: minmax(0, 1fr) 64px 1lh;
+}
+
+body select:not([multiple]):not([size]),
+body .preview-canvas select:not([multiple]):not([size]),
+#family-grid .studio-field select:not([multiple]):not([size]) {
+  appearance: none;
+  line-height: var(--ptx-line-standard);
+  padding-inline-end: calc(1lh + 16px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23768091' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 6px center;
+  background-repeat: no-repeat;
+  background-size: 1lh 1lh;
+}
+body select:not([multiple]):not([size]):dir(rtl),
+body .preview-canvas select:not([multiple]):not([size]):dir(rtl),
+#family-grid .studio-field select:not([multiple]):not([size]):dir(rtl) {
+  background-position: left 6px center;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  box-sizing: border-box;
+  inline-size: 1lh;
+  block-size: 1lh;
+  padding: 0;
+}
+@media (forced-colors: active) {
+  body select:not([multiple]):not([size]),
+  body .preview-canvas select:not([multiple]):not([size]),
+  #family-grid .studio-field select:not([multiple]):not([size]) {
+    appearance: auto;
+    background-image: none;
+  }
+}
+
+#catalog .catalog-icons {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 10px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+#catalog .catalog-icons:hover { background: var(--soft); }
+#catalog .catalog-icons:focus-visible { outline: 2px solid #286adb; outline-offset: 2px; }
+
+.picker-panel .picker-heading .picker-close {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+
+:is(.sample-card, .kit-status, .kit-balance, .toast, .kit-sample td):has([data-line-icon]) {
+  line-height: var(--ptx-line-standard);
+}</style>
+<main>
+<header><a href="design-system.html">دیزاین‌سیستم پروتوتکسا</a><h1>ثبت و بازبینی سند حسابداری</h1><p>سناریوی تمرینی با دادهٔ ساختگی. ذخیره فقط در همین مرورگر انجام می‌شود.</p></header>
+<section class="row spread" aria-label="نقش و وضعیت">
+<label>نقش در نمونه<select id="role"><option value="accountant">حسابدار</option><option value="reviewer">بازبین داخلی</option></select></label>
+<div>وضعیت <strong id="status" class="state"></strong></div>
+<button id="reset" type="button">شروع دوبارهٔ نمونه</button>
+</section>
+<div class="workspace">
+<section aria-labelledby="entry-heading">
+<h2 id="entry-heading">سند نمونه</h2>
+<label>شرح سند<input id="description" autocomplete="off"></label>
+<div id="entries"></div>
+<p id="notice" class="notice" role="status" aria-live="polite"></p>
+<div class="row"><button id="save" type="button">ذخیرهٔ پیش‌نویس</button><button id="submit" class="primary" type="button">ارسال برای بازبینی</button><button id="return" type="button">برگشت برای اصلاح</button><button id="approve" class="primary" type="button">تأیید داخلی</button></div>
+</section>
+<aside aria-label="خلاصه و تاریخچه">
+<section><h2>خلاصهٔ تراز</h2><div id="balance" aria-live="polite"></div></section>
+<section><h2>تاریخچهٔ همین نمونه</h2><ol id="history" class="log"></ol><p id="history-empty">هنوز اقدامی ثبت نشده است.</p></section>
+</aside>
+</div>
+<dialog id="decision" aria-labelledby="decision-title"><form id="decision-form" method="dialog"><h2 id="decision-title"></h2><p id="decision-copy"></p><label id="reason-label">یادداشت اصلاح<textarea id="reason" rows="3"></textarea></label><div class="row"><button value="cancel" formnovalidate>انصراف</button><button class="primary" value="confirm">تأیید اقدام</button></div></form></dialog>
+</main>
+<script src="components.js"></script>
+<script>function enhanceAccountSelect(source) {
+  if (!source) return;
+  const options = [...source.options].filter(option => option.value && !option.disabled);
+  if (!options.length) return;
+
+  const label = source.labels[0];
+  const root = document.createElement('div');
+  root.className = 'account-select';
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.id = source.id + '-trigger';
+  trigger.className = 'account-trigger';
+  trigger.setAttribute('role', 'combobox');
+  label.id = source.id + '-label';
+  label.htmlFor = trigger.id;
+
+  const value = document.createElement('span');
+  value.id = source.id + '-value';
+  trigger.setAttribute('aria-labelledby', label.id + ' ' + value.id);
+  const chevron = document.createElement('span');
+  trigger.append(value, chevron);
+
+  const popup = document.createElement('div');
+  popup.className = 'account-options';
+  popup.id = source.id + '-options';
+  popup.setAttribute('role', 'listbox');
+  popup.setAttribute('aria-labelledby', label.id);
+  trigger.setAttribute('aria-controls', popup.id);
+
+  const rows = options.map((option, index) => {
+    const row = document.createElement('div');
+    row.className = 'account-option';
+    row.id = popup.id + '-' + index;
+    row.setAttribute('role', 'option');
+    const name = document.createElement('span');
+    name.textContent = option.text;
+    const code = document.createElement('span');
+    code.className = 'account-code';
+    const digits = document.createElement('bdi');
+    digits.textContent = option.dataset.code;
+    const check = document.createElement('span');
+    check.className = 'account-check';
+    check.innerHTML = ptxIcon('check');
+    code.append(digits, check);
+    row.append(name, code);
+    row.addEventListener('click', () => commit(index));
+    return row;
+  });
+
+  let active = -1;
+  function showActive(index) {
+    active = Math.max(0, Math.min(index, rows.length - 1));
+    rows.forEach((row, i) => { row.dataset.active = String(i === active); });
+    trigger.setAttribute('aria-activedescendant', rows[active].id);
+    const row = rows[active];
+    if (row.offsetTop < popup.scrollTop) popup.scrollTop = row.offsetTop;
+    const bottom = row.offsetTop + row.offsetHeight;
+    if (bottom > popup.scrollTop + popup.clientHeight) popup.scrollTop = bottom - popup.clientHeight;
+  }
+
+  function updateSelection() {
+    value.textContent = source.selectedOptions[0]?.text ?? source.options[0].text;
+    trigger.dataset.empty = String(!source.value);
+    rows.forEach((row, i) => row.setAttribute('aria-selected', String(options[i].selected)));
+  }
+
+  function setOpen(open, initial = 0) {
+    popup.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+    chevron.innerHTML = ptxIcon(open ? 'chevron-up' : 'chevron-down');
+    if (open) showActive(initial);
+    else trigger.removeAttribute('aria-activedescendant');
+  }
+
+  function commit(index) {
+    const previous = source.value;
+    source.value = options[index].value;
+    updateSelection();
+    setOpen(false);
+    trigger.focus();
+    if (source.value !== previous) source.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function openAt(fallback) {
+    const selected = options.findIndex(option => option.selected);
+    setOpen(true, selected < 0 ? fallback : selected);
+  }
+
+  trigger.addEventListener('click', () => popup.hidden ? openAt(0) : setOpen(false));
+  trigger.addEventListener('keydown', event => {
+    switch (event.key) {
+      case 'ArrowDown':
+      case 'ArrowUp': {
+        event.preventDefault();
+        const forward = event.key === 'ArrowDown';
+        if (popup.hidden) openAt(forward ? 0 : rows.length - 1);
+        else showActive(active + (forward ? 1 : -1));
+        break;
+      }
+      case 'Enter':
+      case ' ':
+        event.preventDefault();
+        if (popup.hidden) openAt(0);
+        else commit(active);
+        break;
+      case 'Escape':
+        if (!popup.hidden) {
+          event.preventDefault();
+          event.stopPropagation();
+          setOpen(false);
+        }
+        break;
+    }
+  });
+  popup.addEventListener('mousedown', event => event.preventDefault());
+  trigger.addEventListener('blur', () => setOpen(false));
+  document.addEventListener('pointerdown', event => {
+    if (!root.contains(event.target)) setOpen(false);
+  });
+  source.addEventListener('change', updateSelection);
+  popup.append(...rows);
+  root.append(trigger, popup);
+  source.after(root);
+  source.hidden = true;
+  updateSelection();
+  setOpen(false);
+}
+
+enhanceAccountSelect(document.querySelector('#account'));
+</script>
+<script>
+const storageKey='prototexa-journal-prototype-v1';
+const initial=()=>({description:'هزینهٔ حمل نمونه',rows:[{account:'5102',debit:'125000',credit:''},{account:'1101',debit:'',credit:'85000'}],status:'draft',version:0,log:[]});
+const loadDraft=()=>{try{const item=JSON.parse(localStorage.getItem(storageKey));return item?.rows?.length===2&&Array.isArray(item.log)?item:initial();}catch{return initial();}};
+let doc=loadDraft();
+let action='';
+let initiator;
+const amounts=new Intl.NumberFormat('fa-IR');
+const digits='۰۱۲۳۴۵۶۷۸۹';
+function amount(raw){
+  const value=raw.trim().replace(/[۰-۹]/g,c=>digits.indexOf(c)).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632);
+  return value===''?0n:/^\d{1,15}$/.test(value)?BigInt(value):null;
+}
+const entries=$('#entries');
+entries.innerHTML=doc.rows.map((_,i)=>'<fieldset><legend>ردیف '+(i+1)+'</legend><label for="entry-account-'+i+'">حساب<select id="entry-account-'+i+'" data-field="account" data-row="'+i+'"><option value="">حساب را انتخاب کنید</option><option value="1101" data-code="۱۱۰۱">صندوق</option><option value="5102" data-code="۵۱۰۲">هزینهٔ حمل</option></select></label>'+['debit','credit'].map((side,j)=>'<label>'+['بدهکار','بستانکار'][j]+'<input inputmode="numeric" autocomplete="off" data-row="'+i+'" data-field="'+side+'"></label>').join('')+'</fieldset>').join('');
+entries.querySelectorAll('select').forEach(enhanceAccountSelect);
+function syncInputs(){
+  $('#description').value=doc.description;
+  for(const field of entries.querySelectorAll('[data-field]')){
+    field.value=doc.rows[field.dataset.row][field.dataset.field];
+    if(field.matches('select')) field.dispatchEvent(new Event('change'));
+  }
+}
+function message(text,error=false){$('#notice').textContent=text;$('#notice').classList.toggle('error',error);}
+function totals(){
+  let debit=0n,credit=0n,valid=true;
+  for(const field of entries.querySelectorAll('input')){
+    const value=amount(doc.rows[field.dataset.row][field.dataset.field]);
+    field.setAttribute('aria-invalid',String(value===null));
+    if(value===null){valid=false;continue;}
+    if(field.dataset.field==='debit') debit+=value;else credit+=value;
+  }
+  $('#balance').innerHTML=valid?kitBalance(debit,credit,n=>amounts.format(n)):'<p class="notice error">برای محاسبهٔ تراز، مبلغ را به‌صورت عدد صحیح وارد کنید.</p>';
+  return {debit,credit,valid};
+}
+const statusText={draft:'پیش‌نویس',pending:'در بازبینی',returned:'برگشت برای اصلاح',approved:'تأیید داخلی'};
+function render(){
+  const accountant=$('#role').value==='accountant';
+  const editing=accountant&&['draft','returned'].includes(doc.status);
+  const review=!accountant&&doc.status==='pending';
+  $('#status').textContent=statusText[doc.status]+(doc.version?' · نسخهٔ '+amounts.format(doc.version):'');
+  $('#description').readOnly=!editing;
+  entries.querySelectorAll('fieldset').forEach(field=>field.disabled=!editing);
+  for(const id of ['save','submit']) $('#'+id).disabled=!editing;
+  for(const id of ['return','approve']) $('#'+id).disabled=!review;
+  $('#history').replaceChildren(...doc.log.map(item=>{const li=document.createElement('li');li.textContent=item;return li;}));
+  $('#history-empty').hidden=doc.log.length>0;
+  totals();
+}
+function persist(next,confirmation){
+  try{localStorage.setItem(storageKey,JSON.stringify(next));}
+  catch{message('ذخیره در این مرورگر ممکن نشد. ورودی‌ها در صفحه باقی مانده‌اند.',true);return false;}
+  doc=next;render();message(confirmation);return true;
+}
+entries.addEventListener('input',updateField);
+entries.addEventListener('change',updateField);
+function updateField(event){
+  const field=event.target;
+  if(!field.matches('[data-field]')||field.matches(':disabled'))return;
+  doc.rows[field.dataset.row][field.dataset.field]=field.value;
+  message('');totals();
+}
+$('#description').addEventListener('input',event=>{doc.description=event.target.value;message('');});
+$('#role').addEventListener('change',()=>{message('');render();});
+$('#save').onclick=()=>persist({...doc,log:[...doc.log,'پیش‌نویس ذخیره شد.']},'پیش‌نویس ذخیره شد.');
+function canSubmit(){
+  const {debit,credit,valid}=totals();
+  if(!valid){message('مبلغ‌های نامعتبر را اصلاح کنید.',true);entries.querySelector('[aria-invalid=true]').focus();return false;}
+  if(debit!==credit||debit===0n){message('برای ارسال این نمونه، بدهکار و بستانکار باید متوازن و دارای مبلغ باشند.',true);return false;}
+  if(!doc.description.trim()||doc.rows.some(row=>!row.account||((amount(row.debit)>0n)===(amount(row.credit)>0n)))){
+    message('برای این نمونه، شرح، حساب و یک مبلغ در هر ردیف را کامل کنید.',true);return false;
+  }
+  return true;
+}
+const dialog=$('#decision');
+const titles={submit:'ارسال و قفل نسخه',return:'برگشت برای اصلاح',approve:'تأیید داخلی نسخه',reset:'شروع دوبارهٔ نمونه'};
+const explanations={submit:'پس از ارسال، ویرایش حسابدار قفل می‌شود.',return:'حسابدار می‌تواند پس از برگشت سند را اصلاح کند.',approve:'نسخهٔ جاری در این نمونه تأیید داخلی می‌شود.',reset:'ورودی‌ها و تاریخچهٔ تمرینی این مرورگر پاک می‌شوند.'};
+for(const id of Object.keys(titles)) $('#'+id).onclick=event=>{
+  if(id==='submit'&&!canSubmit())return;
+  action=id;initiator=event.currentTarget;
+  $('#decision-title').textContent=titles[id];
+  $('#decision-copy').textContent=explanations[id];
+  $('#reason-label').hidden=id!=='return';
+  $('#reason').required=id==='return';$('#reason').value='';
+  dialog.returnValue='';dialog.showModal();
+};
+dialog.addEventListener('close',()=>{
+  let changed=false;
+  if(dialog.returnValue==='confirm'){
+    const note=$('#reason').value.trim();
+    const version=doc.version+(action==='submit'?1:0);
+    const transition={submit:['pending','نسخهٔ '+amounts.format(version)+' برای بازبینی ارسال شد.'],return:['returned','برگشت برای اصلاح'+(note?' · '+note:'')],approve:['approved','نسخهٔ '+amounts.format(version)+' تأیید داخلی شد.']};
+    if(action==='reset'){changed=persist(initial(),'نمونه دوباره آماده شد.');if(changed)syncInputs();}
+    else if(action==='return'&&!note){message('یادداشت اصلاح را وارد کنید.',true);}
+    else if(action!=='submit'||canSubmit()){
+      const [status,record]=transition[action];
+      changed=persist({...doc,version,status,log:[...doc.log,record]},record);
+    }
+  }
+  if(changed&&initiator.disabled) $('#role').focus();
+  else initiator.focus();
+});
+syncInputs();render();
+</script>
+</html>

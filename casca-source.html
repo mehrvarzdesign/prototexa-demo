@@ -1,0 +1,29 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پیش‌نمایش دیزاین‌سیستم پروتوتکسا</title><meta name="description" content="پیش‌نمایش دیزاین‌سیستم و اجزای پایلوت پروتوتکسا"><meta property="og:type" content="website"><meta property="og:title" content="دیزاین‌سیستم پروتوتکسا"><meta property="og:description" content="پیش‌نمایش توسعهٔ پروتوتکسا"><meta name="twitter:card" content="summary">
+<style>
+:root{--primary:#1e1e1e;--secondary:#1a6cd5;--canvas:#f5f7fa;--line:#e0e5ec;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--primary);font:16px/1.6 IRANYekan,Tahoma,sans-serif}main{max-width:1080px;margin:auto;padding:var(--s6);display:grid;gap:var(--s6)}h1,h2,p{margin:0}h1{font-size:28px}h2{font-size:20px}section{background:white;border:1px solid var(--line);padding:var(--s4);border-radius:var(--s3);display:grid;gap:var(--s3)}.row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}.token,button,input,select{font:inherit;border-radius:var(--s2);min-height:44px;padding:var(--s2) var(--s3);border:1px solid var(--line);background:white;color:inherit}.primary,.secondary{color:white}.primary{background:var(--primary)}.secondary{background:var(--secondary)}button:disabled{color:#526074;background:var(--line)}:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:var(--s3);border-block-end:1px solid var(--line)}.status{border-radius:var(--s2);padding:var(--s1) var(--s2);background:#eaf3ff;color:#154d94}.scroll{overflow:auto}
+</style><main>
+<header><h1>دیزاین‌سیستم پروتوتکسا</h1><p>پیش‌نمایش توسعهٔ رابط مالی</p></header>
+<section><h2>معماری اجزا</h2><nav class="row" aria-label="معماری اجزا"><span class="token">متغیرها</span> ← <span class="token">اتم‌ها</span> ← <span class="token">اجزای مرکب</span> ← <span class="token">سازواره‌ها</span> ← <span class="token">الگوی صفحه</span></nav></section>
+<section><h2>پایه‌ها و اتم‌ها</h2><div class="row"><span class="token primary">Primary #1E1E1E</span><span class="token secondary">Secondary #1A6CD5</span></div><p>فاصله‌ها بر پایهٔ ۴ پیکسل · تایپوگرافی IRANYekan</p><div class="row"><button class="secondary" type="button" id="new">سند جدید</button><button id="clear" type="button">پاک کردن فیلترها</button><button disabled>ارسال برای بازبینی</button></div><p id="notice" role="status"></p></section>
+<section><h2>سازوارهٔ فهرست اسناد</h2><div class="row"><label for="q">جست‌وجوی سند</label><input type="search" id="q"><label for="status">وضعیت</label><select id="status"><option value="">همه</option><option>پیش‌نویس</option><option>در انتظار بازبینی</option></select></div>
+<div class="scroll"><table><thead><tr><th scope="col">شماره</th><th scope="col">شرح</th><th scope="col">وضعیت</th></tr></thead><tbody><tr><td>۰۱۲۸</td><td>خرید ملزومات اداری</td><td><span class="status">در انتظار بازبینی</span></td></tr><tr><td>۰۱۲۷</td><td>پرداخت هزینهٔ حمل</td><td><span class="status">پیش‌نویس</span></td></tr></tbody></table></div><p id="count" role="status"></p></section></main>
+<script>
+const query=document.querySelector('#q');
+const statusFilter=document.querySelector('#status');
+const rows=[...document.querySelectorAll('tbody tr')];
+function update(){
+  for(const row of rows){
+    row.hidden=!row.textContent.includes(query.value.trim())||
+      (statusFilter.value!==''&&row.cells[2].textContent!==statusFilter.value);
+  }
+  const visible=rows.filter(row=>!row.hidden).length;
+  document.querySelector('#count').textContent=visible?visible.toLocaleString('fa-IR')+' سند':'سندی پیدا نشد';
+}
+query.addEventListener('input',update);
+statusFilter.addEventListener('change',update);
+document.querySelector('#clear').onclick=()=>{query.value='';statusFilter.value='';update();query.focus();};
+document.querySelector('#new').onclick=()=>{document.querySelector('#notice').textContent='در نسخهٔ محصول، این دکمه فرم سند جدید را باز می‌کند.';};
+update();
+</script></html>
