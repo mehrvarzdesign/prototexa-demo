@@ -54,8 +54,9 @@ body { margin: 0; color: var(--next-error-text); background: var(--next-error-bg
 main:has(> [data-id]:is([data-id="230:376"],[data-id="230:202"])) {
   width:100%; height:auto!important; zoom:1!important;
   & > div {align-items:stretch;min-height:100dvh;height:auto}
-  & [data-name="محتوا"] {width:100%;flex:1;min-width:0;height:auto;container-type:inline-size}
+  & [data-name="محتوا"] {width:100%;flex:1;min-width:0;height:auto;container:panel / inline-size}
   & section > div:has([data-name="Navigation"]) {height:auto;padding-bottom:24px}
+  @container panel (width < 1152px) {
   & [data-name="محتوا"] > section > div {gap:12px;padding:12px 24px;flex-wrap:wrap;height:auto;min-height:80px}
   & [data-name="جست‌وجو"] {min-width:200px}
   & [data-name="User controls"] {width:auto}
@@ -111,6 +112,24 @@ main:has(> [data-id]:is([data-id="230:376"],[data-id="230:202"])) {
       & [data-id="233:658"] {justify-content:center;gap:14px}
       & [data-id="233:567"] > :is([data-id="233:585"],[data-id="233:591"],[data-id="233:597"]) {top:211px}
       & [data-id="233:567"] {margin-bottom:20px}
+    }
+  }
+  }
+  /* 230:376 — original component sizes, fluid columns beyond the design width */
+  @container panel (width >= 1152px) {
+    & [data-id="230:470"], & [data-id="230:320"] {
+      width:100%;padding:22px 32px 36px;
+      & > div {width:100%}
+      & > div:not(:first-child,[data-name="شروع کار"]) > div {flex:1;min-width:0}
+      & [data-id="233:497"] {display:grid;grid-template-columns:minmax(0,418fr) minmax(0,702fr)}
+      & [data-id="233:497"] > div {width:100%}
+      & [data-id="233:440"] > div > div,
+      & [data-id="233:614"] > div > div {width:calc(100% - 38px)}
+      & [data-id="233:702"] > div {flex:1}
+      & [data-id="233:702"] > div:last-child {flex:2}
+      & [data-id="233:442"] {min-width:232px}
+      & [data-id="233:498"] > div {max-width:calc(100% - 22px)}
+      & [data-id="233:551"] > div {max-width:100%}
     }
   }
   @media(max-width:900px) {
